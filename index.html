@@ -1,0 +1,1177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jharana Basnet - Portfolio</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #e91e63;
+            --secondary: #ff4081;
+            --accent: #f06292;
+            --dark: #1a1a2e;
+            --light: #f8f9fa;
+            --gradient: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            color: var(--dark);
+            overflow-x: hidden;
+            background-color: #fafafa;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Playfair Display', serif;
+        }
+
+        /* Navbar */
+        .navbar {
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.05);
+            padding: 1rem 0;
+            transition: all 0.3s ease;
+        }
+
+        .navbar.scrolled {
+            padding: 0.5rem 0;
+            box-shadow: 0 2px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        .navbar-brand {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .nav-link {
+            color: var(--dark);
+            font-weight: 500;
+            margin: 0 1rem;
+            position: relative;
+            transition: color 0.3s;
+        }
+
+        .nav-link::before {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary);
+            transition: width 0.3s ease;
+        }
+
+        .nav-link:hover {
+            color: var(--primary);
+        }
+
+        .nav-link:hover::before {
+            width: 100%;
+        }
+
+        /* Hero Section */
+        .hero-section {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            background: linear-gradient(135deg, #f093fb15 0%, #f5576c15 100%);
+            position: relative;
+            padding-top: 80px;
+        }
+
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: 
+                radial-gradient(circle at 20% 50%, rgba(240, 147, 251, 0.08) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(245, 87, 108, 0.08) 0%, transparent 50%);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .profile-image-container {
+            position: relative;
+            width: 280px;
+            height: 280px;
+            margin: 0 auto 2rem;
+        }
+
+        .profile-image-bg {
+            position: absolute;
+            top: -10px;
+            left: -10px;
+            width: 100%;
+            height: 100%;
+            background: var(--gradient);
+            border-radius: 50%;
+            animation: pulse 3s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 0.3; }
+            50% { transform: scale(1.05); opacity: 0.2; }
+        }
+
+        .profile-img {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 5px solid white;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.15);
+        }
+
+        .hero-title {
+            font-size: 3.5rem;
+            font-weight: 700;
+            color: var(--dark);
+            margin-bottom: 1rem;
+            line-height: 1.2;
+            transition: all 0.3s ease;
+            cursor: default;
+        }
+
+        .hero-title:hover {
+            text-shadow: 0 0 20px rgba(240, 147, 251, 0.6),
+                         0 0 40px rgba(245, 87, 108, 0.4);
+            transform: scale(1.05);
+        }
+
+        .hero-subtitle {
+            font-size: 1.3rem;
+            color: #6b7280;
+            font-weight: 400;
+            margin-bottom: 0.5rem;
+            transition: all 0.3s ease;
+            cursor: default;
+        }
+
+        .hero-subtitle:hover {
+            color: var(--primary);
+            text-shadow: 0 0 15px rgba(240, 147, 251, 0.5);
+            transform: translateX(5px);
+        }
+
+        .hero-description {
+            font-size: 1.1rem;
+            color: #9ca3af;
+            max-width: 600px;
+            margin: 2rem auto;
+            line-height: 1.8;
+            transition: all 0.3s ease;
+            cursor: default;
+        }
+
+        .hero-description:hover {
+            color: #6b7280;
+            text-shadow: 0 0 10px rgba(240, 147, 251, 0.3);
+            transform: scale(1.02);
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .social-link {
+            width: 50px;
+            height: 50px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: white;
+            color: var(--primary);
+            font-size: 1.3rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+            text-decoration: none;
+        }
+
+        .social-link:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(240, 147, 251, 0.4);
+            color: #f093fb;
+        }
+
+        /* About Section */
+        .about-section {
+            padding: 100px 0;
+            background: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .section-title {
+            font-size: 2.8rem;
+            font-weight: 700;
+            color: var(--dark);
+            margin-bottom: 1rem;
+            text-align: center;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: #9ca3af;
+            font-size: 1.1rem;
+            margin-bottom: 4rem;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .info-card {
+            background: white;
+            border-radius: 20px;
+            padding: 2.5rem 2rem;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+            transition: all 0.3s ease;
+            height: 100%;
+            border: 1px solid #f0f0f0;
+            cursor: default;
+        }
+
+        .info-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 35px rgba(240, 147, 251, 0.3),
+                        0 0 30px rgba(245, 87, 108, 0.2);
+            border-color: rgba(240, 147, 251, 0.4);
+        }
+
+        .info-card-icon {
+            width: 70px;
+            height: 70px;
+            border-radius: 16px;
+            background: var(--gradient);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+            font-size: 1.8rem;
+            color: white;
+            transition: all 0.3s ease;
+        }
+
+        .info-card:hover .info-card-icon {
+            transform: scale(1.1) rotate(5deg);
+            box-shadow: 0 10px 30px rgba(240, 147, 251, 0.5);
+        }
+
+        .info-card h4 {
+            font-size: 1.4rem;
+            margin-bottom: 1rem;
+            color: var(--dark);
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .info-card:hover h4 {
+            color: var(--primary);
+            text-shadow: 0 0 15px rgba(240, 147, 251, 0.4);
+        }
+
+        .info-card p {
+            color: #6b7280;
+            line-height: 1.7;
+            margin: 0;
+            transition: all 0.3s ease;
+        }
+
+        .info-card:hover p {
+            color: #4b5563;
+            text-shadow: 0 0 10px rgba(240, 147, 251, 0.2);
+        }
+
+        /* Interests Section */
+        .interests-section {
+            padding: 100px 0;
+            background: linear-gradient(135deg, #f093fb08 0%, #f5576c08 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .interest-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+            text-align: center;
+            height: 100%;
+            border: 1px solid #f0f0f0;
+            cursor: default;
+        }
+
+        .interest-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 8px 25px rgba(240, 147, 251, 0.3),
+                        0 0 25px rgba(245, 87, 108, 0.2);
+            border-color: rgba(240, 147, 251, 0.4);
+        }
+
+        .interest-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            animation: float 3s ease-in-out infinite;
+            transition: all 0.3s ease;
+        }
+
+        .interest-card:hover .interest-icon {
+            transform: scale(1.2) translateY(-10px);
+            filter: drop-shadow(0 5px 15px rgba(240, 147, 251, 0.6));
+        }
+
+        .interest-card h5 {
+            font-size: 1.3rem;
+            color: var(--dark);
+            margin-bottom: 0.8rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .interest-card:hover h5 {
+            color: var(--primary);
+            text-shadow: 0 0 15px rgba(240, 147, 251, 0.4);
+        }
+
+        .interest-card p {
+            color: #6b7280;
+            line-height: 1.6;
+            margin: 0;
+            transition: all 0.3s ease;
+        }
+
+        .interest-card:hover p {
+            color: #4b5563;
+            text-shadow: 0 0 10px rgba(240, 147, 251, 0.2);
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        /* Gallery Section */
+        .gallery-section {
+            padding: 100px 0;
+            background: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 15px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            aspect-ratio: 1;
+            background: linear-gradient(135deg, #f093fb20, #f5576c20);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: 2px solid transparent;
+        }
+
+        .gallery-item:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 30px rgba(240, 147, 251, 0.4),
+                        0 0 40px rgba(245, 87, 108, 0.3);
+            border-color: rgba(240, 147, 251, 0.5);
+        }
+
+        .gallery-placeholder {
+            font-size: 4rem;
+            opacity: 0.3;
+            transition: all 0.3s ease;
+        }
+
+        .gallery-item:hover .gallery-placeholder {
+            transform: scale(1.2) rotate(10deg);
+            opacity: 0.5;
+            filter: drop-shadow(0 0 20px rgba(240, 147, 251, 0.8));
+        }
+
+        .gallery-caption {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, rgba(240, 147, 251, 0.95), transparent);
+            color: white;
+            padding: 2rem 1.5rem 1.5rem;
+            transform: translateY(100%);
+            transition: transform 0.3s ease;
+        }
+
+        .gallery-item:hover .gallery-caption {
+            transform: translateY(0);
+        }
+
+        .gallery-caption h5 {
+            font-size: 1.1rem;
+            margin-bottom: 0.3rem;
+            font-weight: 600;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        .gallery-caption p {
+            font-size: 0.9rem;
+            margin: 0;
+            opacity: 0.95;
+            text-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Timeline Section */
+        .timeline-section {
+            padding: 100px 0;
+            background: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .timeline {
+            position: relative;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 2px;
+            height: 100%;
+            background: linear-gradient(to bottom, #f093fb, #f5576c);
+        }
+
+        .timeline-item {
+            margin-bottom: 3rem;
+            position: relative;
+        }
+
+        .timeline-content {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            width: calc(50% - 40px);
+            position: relative;
+            transition: all 0.3s ease;
+            cursor: default;
+        }
+
+        .timeline-content:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 30px rgba(240, 147, 251, 0.3),
+                        0 0 25px rgba(245, 87, 108, 0.2);
+        }
+
+        .timeline-item:nth-child(odd) .timeline-content {
+            margin-left: auto;
+        }
+
+        .timeline-dot {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 20px;
+            height: 20px;
+            background: var(--gradient);
+            border-radius: 50%;
+            top: 30px;
+            border: 4px solid white;
+            box-shadow: 0 0 0 4px rgba(240, 147, 251, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .timeline-item:hover .timeline-dot {
+            transform: translateX(-50%) scale(1.3);
+            box-shadow: 0 0 0 8px rgba(240, 147, 251, 0.4),
+                        0 0 20px rgba(245, 87, 108, 0.6);
+        }
+
+        .timeline-date {
+            color: #f093fb;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .timeline-content:hover .timeline-date {
+            text-shadow: 0 0 15px rgba(240, 147, 251, 0.6);
+            transform: translateX(5px);
+        }
+
+        .timeline-title {
+            font-size: 1.3rem;
+            color: var(--dark);
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .timeline-content:hover .timeline-title {
+            color: var(--primary);
+            text-shadow: 0 0 15px rgba(240, 147, 251, 0.4);
+        }
+
+        .timeline-description {
+            color: #6b7280;
+            line-height: 1.7;
+            transition: all 0.3s ease;
+        }
+
+        .timeline-content:hover .timeline-description {
+            color: #4b5563;
+            text-shadow: 0 0 10px rgba(240, 147, 251, 0.2);
+        }
+
+        /* Contact Section */
+        .contact-section {
+            padding: 100px 0;
+            background: linear-gradient(135deg, #f093fb15 0%, #f5576c15 100%);
+        }
+
+        .contact-card {
+            background: white;
+            padding: 3rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+            max-width: 700px;
+            margin: 0 auto;
+            text-align: center;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+            cursor: default;
+        }
+
+        .contact-card:hover {
+            box-shadow: 0 15px 50px rgba(240, 147, 251, 0.3),
+                        0 0 40px rgba(245, 87, 108, 0.2);
+            border-color: rgba(240, 147, 251, 0.4);
+            transform: translateY(-5px);
+        }
+
+        .contact-icon {
+            width: 80px;
+            height: 80px;
+            background: var(--gradient);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 2rem;
+            font-size: 2rem;
+            color: white;
+            transition: all 0.3s ease;
+        }
+
+        .contact-card:hover .contact-icon {
+            transform: scale(1.1) rotate(10deg);
+            box-shadow: 0 10px 30px rgba(240, 147, 251, 0.5);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 3rem 0 1.5rem;
+            text-align: center;
+        }
+
+        .footer-social {
+            margin-bottom: 1.5rem;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+
+        .footer-social a {
+            color: white;
+            margin: 0 1rem;
+            font-size: 1.3rem;
+            transition: color 0.3s;
+        }
+
+        .footer-social a:hover {
+            color: #f093fb;
+        }
+
+        /* Scroll to Top */
+        .scroll-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            background: var(--gradient);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            cursor: pointer;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 20px rgba(240, 147, 251, 0.4);
+            z-index: 1000;
+        }
+
+        .scroll-top.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .scroll-top:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 30px rgba(240, 147, 251, 0.6);
+        }
+
+        /* Decorative Elements */
+        .floating-decoration {
+            position: absolute;
+            pointer-events: none;
+            opacity: 0.1;
+            z-index: 0;
+        }
+
+        .decoration-heart {
+            font-size: 3rem;
+            animation: floatSlow 8s ease-in-out infinite;
+        }
+
+        .decoration-star {
+            font-size: 2.5rem;
+            animation: twinkle 3s ease-in-out infinite;
+        }
+
+        .decoration-flower {
+            font-size: 2.8rem;
+            animation: rotate360 15s linear infinite;
+        }
+
+        .decoration-sparkle {
+            font-size: 2rem;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-30px) rotate(15deg); }
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.1; transform: scale(1); }
+            50% { opacity: 0.3; transform: scale(1.2); }
+        }
+
+        @keyframes rotate360 {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 0.1; }
+            50% { transform: scale(1.3); opacity: 0.3; }
+        }
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-in-up {
+            animation: fadeInUp 0.6s ease-out;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 2.5rem;
+            }
+
+            .profile-image-container {
+                width: 220px;
+                height: 220px;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .timeline::before {
+                left: 30px;
+            }
+
+            .timeline-content {
+                width: calc(100% - 80px);
+                margin-left: 60px !important;
+            }
+
+            .timeline-dot {
+                left: 30px;
+            }
+
+            .nav-link {
+                margin: 0.5rem 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="#home">Jharana Basnet</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#interests">Interests</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#journey">Journey</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#gallery">Gallery</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-section">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-12 text-center hero-content">
+                    <div class="profile-image-container">
+                        <div class="profile-image-bg"></div>
+                        <img src="https://p16-sign-sg.tiktokcdn.com/tos-alisg-avt-0068/a3b152e05a1a2f16b12bb29441174fcf~tplv-tiktokx-cropcenter:1080:1080.jpeg?dr=14579&refresh_token=a104347c&x-expires=1761613200&x-signature=e3kJsJFniuVR1gRtUApMKthpqGk%3D&t=4d5b0474&ps=13740610&shp=a5d48078&shcp=81f88b70&idc=my2" alt="Jharana Basnet" class="profile-img">
+                    </div>
+                    <h1 class="hero-title fade-in-up">Jharana Basnet</h1>
+                    <p class="hero-subtitle">📍 Salyan-2, Tharmare, Karnali Pradesh</p>
+                    <p class="hero-subtitle">🎓 Graduate from Janakalyan Ma. Vi Tharmare</p>
+                    <p class="hero-description">
+                        A passionate individual from the heart of Nepal, embracing life's journey with curiosity, determination, and a love for learning. Born and raised in the beautiful hills of Salyan, I believe in the power of education and personal growth.
+                    </p>
+                    <div class="social-links">
+                        <a href="https://www.tiktok.com/@jharana.basnet1" target="_blank" class="social-link" title="TikTok">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/>
+                            </svg>
+                        </a>
+                        <a href="https://www.facebook.com/share/1BTcmFs22y/" target="_blank" class="social-link" title="Facebook">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="https://www.facebook.com/share/19vMJ3jgSG/" target="_blank" class="social-link" title="Facebook Page">
+                            <i class="fas fa-users"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about-section">
+        <div class="container">
+            <div class="floating-decoration decoration-heart" style="top: 10%; left: 5%;">💖</div>
+            <div class="floating-decoration decoration-star" style="top: 15%; right: 8%;">⭐</div>
+            <div class="floating-decoration decoration-flower" style="bottom: 20%; left: 10%;">🌸</div>
+            <div class="floating-decoration decoration-sparkle" style="top: 30%; right: 5%;">✨</div>
+            
+            <h2 class="section-title">About Me</h2>
+            <p class="section-subtitle">Getting to know who I am and where I come from</p>
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="info-card">
+                        <div class="info-card-icon">
+                            <i class="fas fa-graduation-cap"></i>
+                        </div>
+                        <h4>Education</h4>
+                        <p>Completed +2 from Janakalyan Ma. Vi Tharmare, Salyan. A foundation built on dedication and hard work, preparing me for future endeavors.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="info-card">
+                        <div class="info-card-icon">
+                            <i class="fas fa-map-marked-alt"></i>
+                        </div>
+                        <h4>Location</h4>
+                        <p>From the beautiful hills of Salyan-2, Tharmare, in Karnali Pradesh, Nepal. A place rich in culture, nature, and community.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="info-card">
+                        <div class="info-card-icon">
+                            <i class="fas fa-calendar-alt"></i>
+                        </div>
+                        <h4>Born</h4>
+                        <p>April 19, 2007. Growing up in Nepal has shaped my values, dreams, and perspective on life and community.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="row mt-4">
+                <div class="col-12">
+                    <div class="info-card">
+                        <div class="info-card-icon mx-auto">
+                            <i class="fas fa-heart"></i>
+                        </div>
+                        <h4 class="text-center">My Story</h4>
+                        <p class="text-center" style="max-width: 800px; margin: 0 auto;">
+                            Growing up in Salyan has taught me the value of community, perseverance, and staying connected to my roots. I believe in continuous learning and personal development, while staying true to the values instilled in me by my family and community. Through social media and personal connections, I aim to share experiences, inspire others, and build meaningful relationships.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Interests Section -->
+    <section id="interests" class="interests-section">
+        <div class="container">
+            <div class="floating-decoration decoration-star" style="top: 5%; left: 3%;">🌟</div>
+            <div class="floating-decoration decoration-heart" style="top: 20%; right: 7%;">💕</div>
+            <div class="floating-decoration decoration-flower" style="bottom: 15%; right: 4%;">🌺</div>
+            <div class="floating-decoration decoration-sparkle" style="bottom: 10%; left: 6%;">💫</div>
+            
+            <h2 class="section-title">My Interests</h2>
+            <p class="section-subtitle">Things that inspire and motivate me every day</p>
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="interest-card">
+                        <div class="interest-icon">📚</div>
+                        <h5>Learning & Growth</h5>
+                        <p>Passionate about continuous learning, exploring new ideas, and personal development through books and experiences.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="interest-card">
+                        <div class="interest-icon">🎨</div>
+                        <h5>Creative Expression</h5>
+                        <p>Expressing myself through social media content, connecting with people, and sharing stories that matter.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="interest-card">
+                        <div class="interest-icon">🌄</div>
+                        <h5>Nature & Culture</h5>
+                        <p>Deeply connected to the natural beauty of Nepal and the rich cultural heritage of my community.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="interest-card">
+                        <div class="interest-icon">🤝</div>
+                        <h5>Community</h5>
+                        <p>Believing in the power of community, helping others, and building meaningful relationships.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="interest-card">
+                        <div class="interest-icon">💡</div>
+                        <h5>Innovation</h5>
+                        <p>Interested in new technologies, digital platforms, and modern ways of communication and expression.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="interest-card">
+                        <div class="interest-icon">✨</div>
+                        <h5>Inspiration</h5>
+                        <p>Aspiring to inspire others through authenticity, positivity, and sharing genuine life experiences.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Timeline Section -->
+    <section id="journey" class="timeline-section">
+        <div class="container">
+            <div class="floating-decoration decoration-flower" style="top: 8%; left: 4%;">🌼</div>
+            <div class="floating-decoration decoration-heart" style="top: 12%; right: 6%;">💗</div>
+            <div class="floating-decoration decoration-star" style="bottom: 25%; left: 8%;">⭐</div>
+            <div class="floating-decoration decoration-sparkle" style="bottom: 18%; right: 5%;">✨</div>
+            
+            <h2 class="section-title">My Journey</h2>
+            <p class="section-subtitle">Milestones that have shaped who I am today</p>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <div class="timeline-date">April 19, 2007</div>
+                        <h4 class="timeline-title">Born in Salyan</h4>
+                        <p class="timeline-description">Beginning my journey in the beautiful hills of Tharmare, Salyan, surrounded by nature and community.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <div class="timeline-date">2007 - 2022</div>
+                        <h4 class="timeline-title">Early Education</h4>
+                        <p class="timeline-description">Completed my foundational education, developing a love for learning and community engagement.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <div class="timeline-date">2022 - 2024</div>
+                        <h4 class="timeline-title">Higher Secondary Education</h4>
+                        <p class="timeline-description">Graduated with +2 from Janakalyan Ma. Vi Tharmare, building skills and preparing for the future.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <div class="timeline-date">Present</div>
+                        <h4 class="timeline-title">Looking Forward</h4>
+                        <p class="timeline-description">Embracing new opportunities, connecting with people, and continuing to grow both personally and professionally.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section id="gallery" class="gallery-section">
+        <div class="container">
+            <div class="floating-decoration decoration-sparkle" style="top: 10%; left: 5%;">💫</div>
+            <div class="floating-decoration decoration-flower" style="top: 15%; right: 7%;">🌷</div>
+            <div class="floating-decoration decoration-heart" style="bottom: 20%; left: 6%;">💖</div>
+            <div class="floating-decoration decoration-star" style="bottom: 15%; right: 8%;">🌟</div>
+            
+            <h2 class="section-title">Gallery</h2>
+            <p class="section-subtitle">Moments and memories that tell my story</p>
+            <div class="gallery-grid">
+                <div class="gallery-item">
+                    <div class="gallery-placeholder">🏔️</div>
+                    <div class="gallery-caption">
+                        <h5>Home Sweet Home</h5>
+                        <p>The beautiful landscapes of Salyan</p>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <div class="gallery-placeholder">🎓</div>
+                    <div class="gallery-caption">
+                        <h5>Graduation Day</h5>
+                        <p>Celebrating achievements at Janakalyan Ma. Vi</p>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <div class="gallery-placeholder">🌸</div>
+                    <div class="gallery-caption">
+                        <h5>Cultural Heritage</h5>
+                        <p>Embracing traditions and celebrations</p>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <div class="gallery-placeholder">👥</div>
+                    <div class="gallery-caption">
+                        <h5>Friends & Family</h5>
+                        <p>Precious moments with loved ones</p>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <div class="gallery-placeholder">📱</div>
+                    <div class="gallery-caption">
+                        <h5>Content Creation</h5>
+                        <p>Sharing stories on social media</p>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <div class="gallery-placeholder">🌟</div>
+                    <div class="gallery-caption">
+                        <h5>Dreams & Goals</h5>
+                        <p>Looking forward to the future</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact-section">
+        <div class="container">
+            <div class="floating-decoration decoration-heart" style="top: 8%; left: 10%;">💕</div>
+            <div class="floating-decoration decoration-star" style="top: 12%; right: 12%;">⭐</div>
+            <div class="floating-decoration decoration-flower" style="bottom: 15%; left: 8%;">🌸</div>
+            <div class="floating-decoration decoration-sparkle" style="bottom: 10%; right: 10%;">✨</div>
+            
+            <div class="contact-card">
+                <div class="contact-icon">
+                    <i class="fas fa-paper-plane"></i>
+                </div>
+                <h2 class="section-title">Let's Connect</h2>
+                <p class="section-subtitle mb-4">I'd love to hear from you! Follow me on social media to stay connected and share experiences.</p>
+                <div class="social-links">
+                    <a href="https://www.tiktok.com/@jharana.basnet1" target="_blank" class="social-link">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/>
+                        </svg>
+                    </a>
+                    <a href="https://www.facebook.com/share/1BTcmFs22y/" target="_blank" class="social-link">
+                        <i class="fab fa-facebook-f"></i>
+                    </a>
+                    <a href="https://www.facebook.com/share/19vMJ3jgSG/" target="_blank" class="social-link">
+                        <i class="fab fa-facebook"></i>
+                    </a>
+                    <a href="https://www.instagram.com/jharana.basnet1" target="_blank" class="social-link">
+                        <i class="fab fa-instagram"></i>
+                    </a>
+                    <a href="https://www.youtube.com/@jharanabasnet" target="_blank" class="social-link">
+                        <i class="fab fa-youtube"></i>
+                    </a>
+                    <a href="https://twitter.com/jharanabasnet" target="_blank" class="social-link">
+                        <i class="fab fa-twitter"></i>
+                    </a>
+                    <a href="https://www.snapchat.com/add/jharanabasnet" target="_blank" class="social-link">
+                        <i class="fab fa-snapchat-ghost"></i>
+                    </a>
+                    <a href="https://www.linkedin.com/in/jharanabasnet" target="_blank" class="social-link">
+                        <i class="fab fa-linkedin-in"></i>
+                    </a>
+                    <a href="mailto:jharana.basnet@email.com" class="social-link">
+                        <i class="fas fa-envelope"></i>
+                    </a>
+                    <a href="https://wa.me/9779800000000" target="_blank" class="social-link">
+                        <i class="fab fa-whatsapp"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-social">
+                <a href="https://www.tiktok.com/@jharana.basnet1" target="_blank"><i class="fab fa-tiktok"></i></a>
+                <a href="https://www.facebook.com/share/1BTcmFs22y/" target="_blank"><i class="fab fa-facebook-f"></i></a>
+                <a href="https://www.facebook.com/share/19vMJ3jgSG/" target="_blank"><i class="fab fa-facebook"></i></a>
+                <a href="https://www.instagram.com/jharana.basnet1" target="_blank"><i class="fab fa-instagram"></i></a>
+                <a href="https://www.youtube.com/@jharanabasnet" target="_blank"><i class="fab fa-youtube"></i></a>
+                <a href="https://twitter.com/jharanabasnet" target="_blank"><i class="fab fa-twitter"></i></a>
+                <a href="https://www.snapchat.com/add/jharanabasnet" target="_blank"><i class="fab fa-snapchat-ghost"></i></a>
+                <a href="https://www.linkedin.com/in/jharanabasnet" target="_blank"><i class="fab fa-linkedin-in"></i></a>
+                <a href="mailto:jharana.basnet@email.com"><i class="fas fa-envelope"></i></a>
+                <a href="https://wa.me/9779800000000" target="_blank"><i class="fab fa-whatsapp"></i></a>
+            </div>
+            <p>&copy; 2025 Jharana Basnet. All Rights Reserved.</p>
+            <p style="font-size: 0.9rem; opacity: 0.8; margin-top: 0.5rem;">Made with ❤️ from Salyan, Nepal</p>
+        </div>
+    </footer>
+
+    <!-- Scroll to Top -->
+    <div class="scroll-top" id="scrollTop">
+        <i class="fas fa-arrow-up"></i>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Smooth scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    // Close mobile menu if open
+                    const navbarCollapse = document.querySelector('.navbar-collapse');
+                    if (navbarCollapse.classList.contains('show')) {
+                        navbarCollapse.classList.remove('show');
+                    }
+                }
+            });
+        });
+
+        // Navbar scroll effect
+        window.addEventListener('scroll', () => {
+            const navbar = document.querySelector('.navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Scroll to top button
+        const scrollTop = document.getElementById('scrollTop');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 300) {
+                scrollTop.classList.add('visible');
+            } else {
+                scrollTop.classList.remove('visible');
+            }
+        });
+
+        scrollTop.addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        // Intersection Observer for animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.info-card, .timeline-item, .contact-card, .interest-card, .gallery-item').forEach((el, index) => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(30px)';
+            el.style.transition = `all 0.6s ease ${index * 0.1}s`;
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
