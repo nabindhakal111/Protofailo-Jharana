@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
     <title>Jharana Basnet - Portfolio</title>
 
-    <!-- Bootstrap & FontAwesome (kept from original) -->
+    <!-- Bootstrap & FontAwesome -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
@@ -14,28 +14,150 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
-    <!-- Project styles (extracted) -->
-    <link rel="stylesheet" href="styles.css">
-
-    <!-- Page background: two-color gradient (added) -->
     <style>
-        /* Two-color page background: pink → coral blend.
-           Change the hex values or the angle (120deg) to adjust look. */
-        body {
-            background: linear-gradient(120deg, #f093fb 0%, #f5576c 100%);
-            /* fallback color */
-            background-color: #fafafa;
+        :root{
+            --primary:#e91e63;
+            --secondary:#ff4081;
+            --accent:#f06292;
+            --dark:#1a1a2e;
+            --light:#f8f9fa;
+            --gradient: linear-gradient(135deg,#f093fb 0%,#f5576c 100%);
+            --color-a: #f093fb;
+            --color-b: #f5576c;
         }
+
+        /* Theme classes for toggle */
+        .theme-gradient {
+            background: linear-gradient(120deg,var(--color-a) 0%,var(--color-b) 100%);
+            background-attachment: fixed;
+        }
+        .theme-split {
+            background: linear-gradient(90deg,var(--color-a) 50%,var(--color-b) 50%);
+            background-attachment: fixed;
+        }
+        body { transition: background 450ms ease; }
+
+        /* Reset / base */
+        *{margin:0;padding:0;box-sizing:border-box;}
+        html,body{height:100%}
+        body{
+            font-family:'Inter',sans-serif;
+            color:var(--dark);
+            overflow-x:hidden;
+            background-color:#fafafa;
+        }
+        h1,h2,h3,h4,h5,h6{font-family:'Playfair Display',serif;}
+
+        .container{max-width:1140px;margin:0 auto;padding:0 1rem;}
+
+        /* Navbar */
+        .navbar{
+            background:rgba(255,255,255,0.98);
+            backdrop-filter:blur(10px);
+            box-shadow:0 2px 20px rgba(0,0,0,0.05);
+            padding:1rem 0;
+            transition:all .3s ease;
+            z-index:1100;
+        }
+        .navbar.scrolled{padding:.5rem 0;box-shadow:0 4px 30px rgba(0,0,0,0.12);background:rgba(255,255,255,0.98);}
+        .navbar-brand{font-family:'Playfair Display',serif;font-size:1.4rem;font-weight:700;color:var(--primary);text-decoration:none;}
+        .navbar-toggler{border:none;}
+        .nav-link{color:var(--dark);font-weight:500;margin:0 1rem;position:relative;transition:color .25s;}
+        .nav-link::before{content:'';position:absolute;bottom:-6px;left:0;width:0;height:2px;background:var(--primary);transition:width .25s;}
+        .nav-link:hover{color:var(--primary);} .nav-link:hover::before{width:100%;}
+
+        /* Small toggle button styling */
+        #colorToggle{background:rgba(255,255,255,0.95);border:1px solid rgba(0,0,0,0.06);color:var(--color-b);padding:.25rem .5rem;border-radius:8px;}
+        #colorToggle:focus{outline:3px solid rgba(240,147,251,0.22);outline-offset:2px;}
+
+        /* Hero */
+        .hero-section{min-height:100vh;display:flex;align-items:center;position:relative;padding-top:100px;color:#111827;z-index:1;}
+        .hero-section::before{content:'';position:absolute;inset:0;background-image:
+            radial-gradient(circle at 20% 50%, rgba(240,147,251,0.06) 0%, transparent 50%),
+            radial-gradient(circle at 80% 80%, rgba(245,87,108,0.06) 0%, transparent 50%);pointer-events:none;z-index:0;}
+        .hero-content{position:relative;z-index:1;text-align:center;padding:3rem 0;}
+
+        .profile-image-container{position:relative;width:280px;height:280px;margin:0 auto 1.5rem;}
+        .profile-image-bg{position:absolute;top:-10px;left:-10px;width:100%;height:100%;background:var(--gradient);border-radius:50%;animation:pulse 3s ease-in-out infinite;z-index:0;}
+        @keyframes pulse{0%,100%{transform:scale(1);opacity:.3}50%{transform:scale(1.05);opacity:.2}}
+        .profile-img{position:relative;width:100%;height:100%;border-radius:50%;object-fit:cover;border:5px solid white;box-shadow:0 20px 50px rgba(0,0,0,.15);z-index:1;display:block;}
+
+        .hero-title{font-size:3.2rem;font-weight:700;color:#0b1220;margin:1rem 0 .25rem;line-height:1.15;transition:all .3s}
+        .hero-title:hover{transform:scale(1.02);text-shadow:0 0 20px rgba(240,147,251,.5)}
+        .hero-subtitle{font-size:1.15rem;color:#475569;margin-bottom:.5rem}
+        .hero-description{font-size:1.05rem;color:#5b6b78;max-width:680px;margin:1.5rem auto 0;line-height:1.8}
+
+        .social-links{display:flex;justify-content:center;flex-wrap:wrap;gap:1rem;margin-top:1.5rem}
+        .social-link{width:50px;height:50px;border-radius:12px;display:flex;align-items:center;justify-content:center;background:white;color:var(--primary);font-size:1.25rem;transition:all .25s;box-shadow:0 4px 15px rgba(0,0,0,.07);text-decoration:none}
+        .social-link:hover{transform:translateY(-6px);box-shadow:0 12px 30px rgba(240,147,251,.25);color:#f093fb}
+
+        /* Sections cards and gallery - compact rules (kept from original design) */
+        .about-section,.gallery-section,.timeline-section{padding:70px 0;background:rgba(255,255,255,0.96);border-radius:20px;margin:1.5rem auto;position:relative;z-index:1}
+        .section-title{font-size:2.4rem;font-weight:700;color:var(--dark);text-align:center;margin-bottom:.75rem}
+        .section-subtitle{text-align:center;color:#6b7280;font-size:1.05rem;margin-bottom:1.75rem;max-width:760px;margin-left:auto;margin-right:auto}
+
+        .info-card{background:white;border-radius:16px;padding:1.8rem;border:1px solid #f3f4f6;box-shadow:0 6px 22px rgba(0,0,0,.06);transition:transform .28s,box-shadow .28s}
+        .info-card:hover{transform:translateY(-8px);box-shadow:0 12px 35px rgba(240,147,251,.22)}
+        .info-card-icon{width:64px;height:64px;border-radius:12px;background:var(--gradient);display:flex;align-items:center;justify-content:center;margin-bottom:1rem;color:white;font-size:1.4rem}
+
+        .interests-section{padding:60px 0;background:linear-gradient(135deg,#f093fb08 0%,#f5576c08 100%);border-radius:16px;margin:1.5rem auto}
+        .interest-card{background:white;padding:1.25rem;border-radius:12px;box-shadow:0 6px 18px rgba(0,0,0,.05);text-align:center;border:1px solid #f3f4f6}
+        .interest-icon{font-size:2.4rem;margin-bottom:.8rem}
+
+        .gallery-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1rem;margin-top:1rem}
+        .gallery-item{position:relative;overflow:hidden;border-radius:12px;box-shadow:0 6px 20px rgba(0,0,0,.08);aspect-ratio:1;background:linear-gradient(135deg,rgba(240,147,251,.09),rgba(245,87,108,.06));display:flex;align-items:center;justify-content:center;transition:transform .28s}
+        .gallery-placeholder{font-size:2.6rem;opacity:.28}
+
+        .timeline{position:relative;max-width:900px;margin:0 auto;padding:1rem}
+        .timeline::before{content:'';position:absolute;left:50%;transform:translateX(-50%);width:3px;height:100%;background:linear-gradient(to bottom,#f093fb,#f5576c);border-radius:2px}
+        .timeline-content{background:white;padding:1.25rem;border-radius:12px;box-shadow:0 6px 22px rgba(0,0,0,.06);width:calc(50% - 60px);transition:transform .28s}
+        .timeline-item{margin-bottom:2.2rem;position:relative}
+        .timeline-dot{position:absolute;left:50%;transform:translateX(-50%);width:18px;height:18px;background:var(--gradient);border-radius:50%;top:28px;border:4px solid white;box-shadow:0 8px 30px rgba(240,147,251,.25)}
+
+        .contact-card{background:white;padding:2rem;border-radius:14px;box-shadow:0 12px 40px rgba(0,0,0,.08);max-width:720px;margin:0 auto;text-align:center;border:1px solid #f3f4f6}
+        .contact-icon{width:72px;height:72px;background:var(--gradient);border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 1rem;color:white;font-size:1.4rem}
+
+        footer{background:var(--dark);color:white;padding:2.25rem 0 1rem;text-align:center;border-radius:0;margin-top:1.25rem}
+        .footer-social{display:flex;flex-wrap:wrap;justify-content:center;gap:.5rem;margin-bottom:.75rem}
+        .footer-social a{color:white;margin:0 .5rem;font-size:1rem}
+
+        /* Scroll to top */
+        .scroll-top{position:fixed;bottom:28px;right:28px;width:52px;height:52px;background:var(--gradient);border-radius:12px;display:flex;align-items:center;justify-content:center;color:white;cursor:pointer;opacity:0;visibility:hidden;transition:all .25s;box-shadow:0 6px 26px rgba(240,147,251,.35);z-index:1200}
+        .scroll-top.visible{opacity:1;visibility:visible;transform:translateY(0)}
+        .scroll-top:hover{transform:translateY(-6px);box-shadow:0 12px 40px rgba(240,147,251,.45)}
+
+        /* Reveal */
+        .fade-in-up{opacity:0;transform:translateY(20px);will-change:transform,opacity}
+        .fade-in-up.animated{animation:fadeInUp .6s ease-out forwards}
+        @keyframes fadeInUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+
+        /* Responsive tweaks */
+        @media (max-width:992px){.hero-title{font-size:2.6rem}.profile-image-container{width:220px;height:220px}.timeline::before{left:28px}.timeline-content{width:calc(100% - 80px);margin-left:60px !important}.timeline-dot{left:28px}}
+        @media (max-width:576px){.hero-title{font-size:2rem}.profile-image-container{width:180px;height:180px}.gallery-grid{grid-template-columns:1fr}}
     </style>
 </head>
-<body>
+<body class="theme-gradient"> <!-- default theme -->
+
+    <!-- Skip link for accessibility -->
+    <a class="visually-hidden-focusable skip-link" href="#main-content" style="position:absolute;left:-9999px;">Skip to content</a>
+
     <!-- Navbar -->
-    <nav class="navbar navbar-expand-lg fixed-top">
+    <nav class="navbar navbar-expand-lg fixed-top" role="navigation" aria-label="Primary navigation">
         <div class="container">
             <a class="navbar-brand" href="#home">Jharana Basnet</a>
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-label="Toggle navigation">
+
+            <!-- Color toggle -->
+            <div class="d-flex align-items-center order-lg-3 ms-2">
+                <button id="colorToggle" class="btn btn-sm" aria-pressed="false" aria-label="Toggle background style" title="Toggle background (gradient / split)">
+                    <i id="colorToggleIcon" class="fas fa-fill-drip" aria-hidden="true"></i>
+                    <span class="visually-hidden">Toggle background</span>
+                </button>
+            </div>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-label="Toggle navigation" aria-expanded="false">
                 <span class="navbar-toggler-icon"></span>
             </button>
+
             <div class="collapse navbar-collapse" id="navbarNav">
                 <ul class="navbar-nav ms-auto">
                     <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
@@ -49,36 +171,37 @@
         </div>
     </nav>
 
+    <main id="main-content">
+
     <!-- Hero Section -->
     <section id="home" class="hero-section">
         <div class="container">
             <div class="row align-items-center">
-                <div class="col-lg-12 text-center hero-content">
+                <div class="col-12 text-center hero-content">
                     <div class="profile-image-container">
-                        <div class="profile-image-bg"></div>
-                        <img class="profile-img" src="https://p16-sign-sg.tiktokcdn.com/tos-alisg-avt-0068/a3b152e05a1a2f16b12bb29441174fcf~tplv-tiktokx-cropcenter:1080:1080.jpeg" alt="Jharana Basnet"[...]
+                        <div class="profile-image-bg" aria-hidden="true"></div>
+                        <img class="profile-img" src="https://p16-sign-sg.tiktokcdn.com/tos-alisg-avt-0068/a3b152e05a1a2f16b12bb29441174fcf~tplv-tiktokx-cropcenter:1080:1080.jpeg" alt="Portrait of Jharana Basnet" loading="lazy">
                     </div>
 
                     <h1 class="hero-title fade-in-up">Jharana Basnet</h1>
                     <p class="hero-subtitle">📍 Salyan-2, Tharmare, Karnali Pradesh</p>
                     <p class="hero-subtitle">🎓 Graduate from Janakalyan Ma. Vi Tharmare</p>
                     <p class="hero-description">
-                        A passionate individual from the heart of Nepal, embracing life's journey with curiosity, determination, and a love for learning. Born and raised in the beautiful hills of Saly[...]
-                        I enjoy storytelling, creating social content, and exploring new ideas that make a positive impact.
+                        A passionate individual from the heart of Nepal, embracing life's journey with curiosity, determination, and a love for learning. Born and raised in the beautiful hills of Salyan, I believe in the power of education and personal growth.
                     </p>
 
-                    <div class="social-links">
-                        <a href="https://www.tiktok.com/@jharana.basnet1" target="_blank" class="social-link" title="TikTok" rel="noopener">
+                    <div class="social-links" aria-label="Social links">
+                        <a href="https://www.tiktok.com/@jharana.basnet1" target="_blank" rel="noopener noreferrer" class="social-link" title="TikTok">
                             <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                                <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.[...]
+                                <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/>
                             </svg>
                         </a>
 
-                        <a href="https://www.facebook.com/share/1BTcmFs22y/" target="_blank" class="social-link" title="Facebook" rel="noopener">
+                        <a href="https://www.facebook.com/share/1BTcmFs22y/" target="_blank" rel="noopener noreferrer" class="social-link" title="Facebook">
                             <i class="fab fa-facebook-f" aria-hidden="true"></i>
                         </a>
 
-                        <a href="https://www.facebook.com/share/19vMJ3jgSG/" target="_blank" class="social-link" title="Facebook Page" rel="noopener">
+                        <a href="https://www.facebook.com/share/19vMJ3jgSG/" target="_blank" rel="noopener noreferrer" class="social-link" title="Facebook Page">
                             <i class="fas fa-users" aria-hidden="true"></i>
                         </a>
                     </div>
@@ -87,7 +210,7 @@
         </div>
     </section>
 
-    <!-- About Section -->
+    <!-- About -->
     <section id="about" class="about-section">
         <div class="container">
             <div class="floating-decoration decoration-heart" style="top: 10%; left: 5%;">💖</div>
@@ -100,30 +223,24 @@
 
             <div class="row g-4">
                 <div class="col-md-4">
-                    <div class="info-card">
-                        <div class="info-card-icon">
-                            <i class="fas fa-graduation-cap"></i>
-                        </div>
+                    <div class="info-card fade-in-up">
+                        <div class="info-card-icon"><i class="fas fa-graduation-cap" aria-hidden="true"></i></div>
                         <h4>Education</h4>
                         <p>Completed +2 from Janakalyan Ma. Vi Tharmare, Salyan. A foundation built on dedication and hard work, preparing me for future endeavors.</p>
                     </div>
                 </div>
 
                 <div class="col-md-4">
-                    <div class="info-card">
-                        <div class="info-card-icon">
-                            <i class="fas fa-map-marked-alt"></i>
-                        </div>
+                    <div class="info-card fade-in-up">
+                        <div class="info-card-icon"><i class="fas fa-map-marked-alt" aria-hidden="true"></i></div>
                         <h4>Location</h4>
                         <p>From the beautiful hills of Salyan-2, Tharmare, in Karnali Pradesh, Nepal. A place rich in culture, nature, and community.</p>
                     </div>
                 </div>
 
                 <div class="col-md-4">
-                    <div class="info-card">
-                        <div class="info-card-icon">
-                            <i class="fas fa-calendar-alt"></i>
-                        </div>
+                    <div class="info-card fade-in-up">
+                        <div class="info-card-icon"><i class="fas fa-calendar-alt" aria-hidden="true"></i></div>
                         <h4>Born</h4>
                         <p>April 19, 2007. Growing up in Nepal has shaped my values, dreams, and perspective on life and community.</p>
                     </div>
@@ -132,13 +249,11 @@
 
             <div class="row mt-4">
                 <div class="col-12">
-                    <div class="info-card">
-                        <div class="info-card-icon mx-auto">
-                            <i class="fas fa-heart"></i>
-                        </div>
+                    <div class="info-card fade-in-up">
+                        <div class="info-card-icon mx-auto"><i class="fas fa-heart" aria-hidden="true"></i></div>
                         <h4 class="text-center">My Story</h4>
-                        <p class="text-center" style="max-width: 800px; margin: 0 auto;">
-                            Growing up in Salyan has taught me the value of community, perseverance, and staying connected to my roots. I believe in continuous learning and personal development, while[...]
+                        <p class="text-center" style="max-width:800px;margin:0 auto;">
+                            Growing up in Salyan has taught me the value of community, perseverance, and staying connected to my roots. I believe in continuous learning and personal development, while staying true to the values instilled in me by my family and community. Through social media and personal connections, I aim to share experiences, inspire others, and build meaningful relationships.
                         </p>
                     </div>
                 </div>
@@ -146,7 +261,7 @@
         </div>
     </section>
 
-    <!-- Interests Section -->
+    <!-- Interests -->
     <section id="interests" class="interests-section">
         <div class="container">
             <div class="floating-decoration decoration-star" style="top: 5%; left: 3%;">🌟</div>
@@ -159,7 +274,7 @@
 
             <div class="row g-4">
                 <div class="col-md-4">
-                    <div class="interest-card">
+                    <div class="interest-card fade-in-up">
                         <div class="interest-icon">📚</div>
                         <h5>Learning & Growth</h5>
                         <p>Passionate about continuous learning, exploring new ideas, and personal development through books and experiences.</p>
@@ -167,7 +282,7 @@
                 </div>
 
                 <div class="col-md-4">
-                    <div class="interest-card">
+                    <div class="interest-card fade-in-up">
                         <div class="interest-icon">🎨</div>
                         <h5>Creative Expression</h5>
                         <p>Expressing myself through social media content, connecting with people, and sharing stories that matter.</p>
@@ -175,7 +290,7 @@
                 </div>
 
                 <div class="col-md-4">
-                    <div class="interest-card">
+                    <div class="interest-card fade-in-up">
                         <div class="interest-icon">🌄</div>
                         <h5>Nature & Culture</h5>
                         <p>Deeply connected to the natural beauty of Nepal and the rich cultural heritage of my community.</p>
@@ -183,7 +298,7 @@
                 </div>
 
                 <div class="col-md-4">
-                    <div class="interest-card">
+                    <div class="interest-card fade-in-up">
                         <div class="interest-icon">🤝</div>
                         <h5>Community</h5>
                         <p>Believing in the power of community, helping others, and building meaningful relationships.</p>
@@ -191,7 +306,7 @@
                 </div>
 
                 <div class="col-md-4">
-                    <div class="interest-card">
+                    <div class="interest-card fade-in-up">
                         <div class="interest-icon">💡</div>
                         <h5>Innovation</h5>
                         <p>Interested in new technologies, digital platforms, and modern ways of communication and expression.</p>
@@ -199,7 +314,7 @@
                 </div>
 
                 <div class="col-md-4">
-                    <div class="interest-card">
+                    <div class="interest-card fade-in-up">
                         <div class="interest-icon">✨</div>
                         <h5>Inspiration</h5>
                         <p>Aspiring to inspire others through authenticity, positivity, and sharing genuine life experiences.</p>
@@ -209,7 +324,7 @@
         </div>
     </section>
 
-    <!-- Timeline Section -->
+    <!-- Timeline -->
     <section id="journey" class="timeline-section">
         <div class="container">
             <div class="floating-decoration decoration-flower" style="top: 8%; left: 4%;">🌼</div>
@@ -221,8 +336,8 @@
             <p class="section-subtitle">Milestones that have shaped who I am today</p>
 
             <div class="timeline">
-                <div class="timeline-item">
-                    <div class="timeline-dot"></div>
+                <div class="timeline-item fade-in-up">
+                    <div class="timeline-dot" aria-hidden="true"></div>
                     <div class="timeline-content">
                         <div class="timeline-date">April 19, 2007</div>
                         <h4 class="timeline-title">Born in Salyan</h4>
@@ -230,8 +345,8 @@
                     </div>
                 </div>
 
-                <div class="timeline-item">
-                    <div class="timeline-dot"></div>
+                <div class="timeline-item fade-in-up">
+                    <div class="timeline-dot" aria-hidden="true"></div>
                     <div class="timeline-content">
                         <div class="timeline-date">2007 - 2022</div>
                         <h4 class="timeline-title">Early Education</h4>
@@ -239,8 +354,8 @@
                     </div>
                 </div>
 
-                <div class="timeline-item">
-                    <div class="timeline-dot"></div>
+                <div class="timeline-item fade-in-up">
+                    <div class="timeline-dot" aria-hidden="true"></div>
                     <div class="timeline-content">
                         <div class="timeline-date">2022 - 2024</div>
                         <h4 class="timeline-title">Higher Secondary Education</h4>
@@ -248,8 +363,8 @@
                     </div>
                 </div>
 
-                <div class="timeline-item">
-                    <div class="timeline-dot"></div>
+                <div class="timeline-item fade-in-up">
+                    <div class="timeline-dot" aria-hidden="true"></div>
                     <div class="timeline-content">
                         <div class="timeline-date">Present</div>
                         <h4 class="timeline-title">Looking Forward</h4>
@@ -260,7 +375,7 @@
         </div>
     </section>
 
-    <!-- Gallery Section -->
+    <!-- Gallery -->
     <section id="gallery" class="gallery-section">
         <div class="container">
             <div class="floating-decoration decoration-sparkle" style="top: 10%; left: 5%;">💫</div>
@@ -271,8 +386,8 @@
             <h2 class="section-title">Gallery</h2>
             <p class="section-subtitle">Moments and memories that tell my story</p>
 
-            <div class="gallery-grid">
-                <div class="gallery-item">
+            <div class="gallery-grid" aria-live="polite">
+                <div class="gallery-item fade-in-up">
                     <div class="gallery-placeholder">🏔️</div>
                     <div class="gallery-caption">
                         <h5>Home Sweet Home</h5>
@@ -280,7 +395,7 @@
                     </div>
                 </div>
 
-                <div class="gallery-item">
+                <div class="gallery-item fade-in-up">
                     <div class="gallery-placeholder">🎓</div>
                     <div class="gallery-caption">
                         <h5>Graduation Day</h5>
@@ -288,61 +403,258 @@
                     </div>
                 </div>
 
-                <div class="gallery-item">
-                    <div class="gallery-placeholder">🌄</div>
+                <div class="gallery-item fade-in-up">
+                    <div class="gallery-placeholder">🌸</div>
                     <div class="gallery-caption">
-                        <h5>Nature Walks</h5>
-                        <p>Exploring the hills and countryside</p>
+                        <h5>Cultural Heritage</h5>
+                        <p>Embracing traditions and celebrations</p>
                     </div>
                 </div>
 
-                <div class="gallery-item">
-                    <div class="gallery-placeholder">📸</div>
+                <div class="gallery-item fade-in-up">
+                    <div class="gallery-placeholder">👥</div>
                     <div class="gallery-caption">
-                        <h5>Moments</h5>
-                        <p>Captured memories with friends and family</p>
+                        <h5>Friends & Family</h5>
+                        <p>Precious moments with loved ones</p>
+                    </div>
+                </div>
+
+                <div class="gallery-item fade-in-up">
+                    <div class="gallery-placeholder">📱</div>
+                    <div class="gallery-caption">
+                        <h5>Content Creation</h5>
+                        <p>Sharing stories on social media</p>
+                    </div>
+                </div>
+
+                <div class="gallery-item fade-in-up">
+                    <div class="gallery-placeholder">🌟</div>
+                    <div class="gallery-caption">
+                        <h5>Dreams & Goals</h5>
+                        <p>Looking forward to the future</p>
                     </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Contact Section -->
+    <!-- Contact -->
     <section id="contact" class="contact-section">
         <div class="container">
-            <h2 class="section-title">Contact</h2>
-            <p class="section-subtitle">I'd love to connect — reach out on social or send a message</p>
+            <div class="floating-decoration decoration-heart" style="top: 8%; left: 10%;">💕</div>
+            <div class="floating-decoration decoration-star" style="top: 12%; right: 12%;">⭐</div>
+            <div class="floating-decoration decoration-flower" style="bottom: 15%; left: 8%;">🌸</div>
+            <div class="floating-decoration decoration-sparkle" style="bottom: 10%; right: 10%;">✨</div>
 
-            <div class="contact-card">
-                <div class="contact-icon">
-                    <i class="fas fa-envelope"></i>
+            <div class="contact-card fade-in-up">
+                <div class="contact-icon"><i class="fas fa-paper-plane" aria-hidden="true"></i></div>
+                <h2 class="section-title">Let's Connect</h2>
+                <p class="section-subtitle mb-4">I'd love to hear from you! Follow me on social media to stay connected and share experiences.</p>
+
+                <div class="social-links" aria-label="Contact social links">
+                    <a href="https://www.tiktok.com/@jharana.basnet1" target="_blank" rel="noopener noreferrer" class="social-link"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.10z"/></svg></a>
+                    <a href="https://www.facebook.com/share/1BTcmFs22y/" target="_blank" rel="noopener noreferrer" class="social-link"><i class="fab fa-facebook-f" aria-hidden="true"></i></a>
+                    <a href="https://www.facebook.com/share/19vMJ3jgSG/" target="_blank" rel="noopener noreferrer" class="social-link"><i class="fab fa-facebook" aria-hidden="true"></i></a>
+                    <a href="https://www.instagram.com/jharana.basnet1" target="_blank" rel="noopener noreferrer" class="social-link"><i class="fab fa-instagram" aria-hidden="true"></i></a>
+                    <a href="https://www.youtube.com/@jharanabasnet" target="_blank" rel="noopener noreferrer" class="social-link"><i class="fab fa-youtube" aria-hidden="true"></i></a>
+                    <a href="https://twitter.com/jharanabasnet" target="_blank" rel="noopener noreferrer" class="social-link"><i class="fab fa-twitter" aria-hidden="true"></i></a>
+                    <a href="https://www.snapchat.com/add/jharanabasnet" target="_blank" rel="noopener noreferrer" class="social-link"><i class="fab fa-snapchat-ghost" aria-hidden="true"></i></a>
+                    <a href="https://www.linkedin.com/in/jharanabasnet" target="_blank" rel="noopener noreferrer" class="social-link"><i class="fab fa-linkedin-in" aria-hidden="true"></i></a>
+                    <a href="mailto:jharana.basnet@email.com" class="social-link"><i class="fas fa-envelope" aria-hidden="true"></i></a>
+                    <a href="https://wa.me/9779800000000" target="_blank" rel="noopener noreferrer" class="social-link"><i class="fab fa-whatsapp" aria-hidden="true"></i></a>
                 </div>
-                <h4>Say Hello</h4>
-                <p>If you'd like to collaborate or just say hi, feel free to reach out via social links at the top or send an email to <a href="mailto:example@example.com">example@example.com</a>.</p>
             </div>
         </div>
     </section>
+
+    </main>
 
     <!-- Footer -->
     <footer>
         <div class="container">
-            <div class="footer-social">
-                <a href="https://www.tiktok.com/@jharana.basnet1" target="_blank" rel="noopener">TikTok</a>
-                <a href="https://www.facebook.com/share/1BTcmFs22y/" target="_blank" rel="noopener">Facebook</a>
+            <div class="footer-social" aria-hidden="false">
+                <a href="https://www.tiktok.com/@jharana.basnet1" target="_blank" rel="noopener noreferrer"><i class="fab fa-tiktok"></i></a>
+                <a href="https://www.facebook.com/share/1BTcmFs22y/" target="_blank" rel="noopener noreferrer"><i class="fab fa-facebook-f"></i></a>
+                <a href="https://www.facebook.com/share/19vMJ3jgSG/" target="_blank" rel="noopener noreferrer"><i class="fab fa-facebook"></i></a>
+                <a href="https://www.instagram.com/jharana.basnet1" target="_blank" rel="noopener noreferrer"><i class="fab fa-instagram"></i></a>
+                <a href="https://www.youtube.com/@jharanabasnet" target="_blank" rel="noopener noreferrer"><i class="fab fa-youtube"></i></a>
+                <a href="https://twitter.com/jharanabasnet" target="_blank" rel="noopener noreferrer"><i class="fab fa-twitter"></i></a>
+                <a href="https://www.snapchat.com/add/jharanabasnet" target="_blank" rel="noopener noreferrer"><i class="fab fa-snapchat-ghost"></i></a>
+                <a href="https://www.linkedin.com/in/jharanabasnet" target="_blank" rel="noopener noreferrer"><i class="fab fa-linkedin-in"></i></a>
+                <a href="mailto:jharana.basnet@email.com"><i class="fas fa-envelope"></i></a>
+                <a href="https://wa.me/9779800000000" target="_blank" rel="noopener noreferrer"><i class="fab fa-whatsapp"></i></a>
             </div>
-            <p>&copy; <span id="year"></span> Jharana Basnet. All rights reserved.</p>
+
+            <p>&copy; <span id="year">2025</span> Jharana Basnet. All Rights Reserved.</p>
+            <p style="font-size:.9rem;opacity:.8;margin-top:.5rem;">Made with ❤️ from Salyan, Nepal</p>
         </div>
     </footer>
 
     <!-- Scroll to Top -->
-    <div class="scroll-top" id="scrollTop" title="Scroll to top" aria-hidden="true">
-        <i class="fas fa-chevron-up"></i>
+    <div class="scroll-top" id="scrollTop" role="button" aria-label="Scroll to top" tabindex="0">
+        <i class="fas fa-arrow-up" aria-hidden="true"></i>
     </div>
 
-    <!-- Bootstrap JS (kept) -->
+    <!-- Scripts -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        (function () {
+            // Elements
+            const navbar = document.querySelector('.navbar');
+            const scrollTopBtn = document.getElementById('scrollTop');
+            const navLinks = document.querySelectorAll('.nav-link[href^="#"]');
+            const bsCollapseEl = document.getElementById('navbarNav');
+            const toggler = document.querySelector('.navbar-toggler');
+            const yearEl = document.getElementById('year');
+            const colorToggle = document.getElementById('colorToggle');
+            const colorToggleIcon = document.getElementById('colorToggleIcon');
+            const BODY = document.body;
+            const THEME_KEY = 'pf_theme'; // localStorage key
 
-    <!-- Project script -->
-    <script src="script.js"></script>
+            // Set year
+            if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+            // Ensure initial aria state
+            if (toggler && !toggler.hasAttribute('aria-expanded')) toggler.setAttribute('aria-expanded', 'false');
+
+            // Handle navbar shrinking & scroll-top visibility
+            function handleScroll() {
+                if (window.scrollY > 60) {
+                    navbar.classList.add('scrolled');
+                    scrollTopBtn.classList.add('visible');
+                } else {
+                    navbar.classList.remove('scrolled');
+                    scrollTopBtn.classList.remove('visible');
+                }
+            }
+            window.addEventListener('scroll', handleScroll, { passive: true });
+            handleScroll();
+
+            // Helper: compute navbar offset height (for smooth scroll)
+            function getNavbarOffset() {
+                if (!navbar) return 0;
+                const style = getComputedStyle(navbar);
+                if (style.position === 'fixed' || style.position === 'sticky') {
+                    return Math.ceil(navbar.getBoundingClientRect().height);
+                }
+                return 0;
+            }
+
+            // Smooth scrolling with offset and collapse close
+            navLinks.forEach(link => {
+                link.addEventListener('click', function (e) {
+                    const href = this.getAttribute('href');
+                    if (!href || !href.startsWith('#')) return;
+                    const target = document.querySelector(href);
+                    if (!target) return;
+                    e.preventDefault();
+                    const offset = getNavbarOffset() + 8;
+                    const top = window.scrollY + target.getBoundingClientRect().top - offset;
+                    window.scrollTo({ top, behavior: 'smooth' });
+
+                    // If collapse open, hide it (use Bootstrap API)
+                    if (bsCollapseEl && bsCollapseEl.classList.contains('show')) {
+                        const bsCollapse = bootstrap.Collapse.getInstance(bsCollapseEl) || new bootstrap.Collapse(bsCollapseEl);
+                        bsCollapse.hide();
+                    }
+                });
+            });
+
+            // Collapse: keep toggler aria state in sync
+            if (bsCollapseEl && toggler) {
+                bsCollapseEl.addEventListener('shown.bs.collapse', () => toggler.setAttribute('aria-expanded', 'true'));
+                bsCollapseEl.addEventListener('hidden.bs.collapse', () => toggler.setAttribute('aria-expanded', 'false'));
+            }
+
+            // Click outside to close mobile menu (optional)
+            document.addEventListener('click', function (e) {
+                if (!bsCollapseEl) return;
+                const toggleBtn = toggler;
+                if (!bsCollapseEl.contains(e.target) && toggleBtn && !toggleBtn.contains(e.target)) {
+                    const bsInstance = bootstrap.Collapse.getInstance(bsCollapseEl);
+                    if (bsInstance && bsCollapseEl.classList.contains('show')) bsInstance.hide();
+                }
+            });
+
+            // Scroll to top (click & keyboard)
+            if (scrollTopBtn) {
+                scrollTopBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+                scrollTopBtn.addEventListener('keydown', (e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        window.scrollTo({ top: 0, behavior: 'smooth' });
+                    }
+                });
+            }
+
+            // IntersectionObserver for reveal animations
+            const revealEls = document.querySelectorAll('.fade-in-up');
+            if ('IntersectionObserver' in window && revealEls.length) {
+                const obs = new IntersectionObserver((entries, o) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add('animated');
+                            o.unobserve(entry.target);
+                        }
+                    });
+                }, { threshold: 0.12 });
+                revealEls.forEach(el => obs.observe(el));
+            } else {
+                revealEls.forEach(el => el.classList.add('animated'));
+            }
+
+            // Lazy-load images when attribute not present
+            document.querySelectorAll('img').forEach(img => {
+                if (!img.hasAttribute('loading')) img.setAttribute('loading', 'lazy');
+            });
+
+            // Focus outline for keyboard users (small enhancement)
+            (function manageFocusOutline() {
+                function onFirstTab(e) {
+                    if (e.key === 'Tab') {
+                        document.documentElement.classList.add('show-focus-outline');
+                        window.removeEventListener('keydown', onFirstTab);
+                    }
+                }
+                window.addEventListener('keydown', onFirstTab);
+            })();
+
+            // Theme toggle (gradient <-> split), persisted in localStorage
+            function applyTheme(theme) {
+                if (theme === 'split') {
+                    BODY.classList.remove('theme-gradient');
+                    BODY.classList.add('theme-split');
+                    colorToggle && colorToggle.setAttribute('aria-pressed', 'true');
+                    if (colorToggleIcon) { colorToggleIcon.className = 'fas fa-columns'; }
+                } else {
+                    BODY.classList.remove('theme-split');
+                    BODY.classList.add('theme-gradient');
+                    colorToggle && colorToggle.setAttribute('aria-pressed', 'false');
+                    if (colorToggleIcon) { colorToggleIcon.className = 'fas fa-fill-drip'; }
+                }
+            }
+
+            // Initialize theme from storage (default gradient)
+            let currentTheme = localStorage.getItem(THEME_KEY) || 'gradient';
+            applyTheme(currentTheme);
+
+            if (colorToggle) {
+                colorToggle.addEventListener('click', () => {
+                    currentTheme = (currentTheme === 'gradient') ? 'split' : 'gradient';
+                    localStorage.setItem(THEME_KEY, currentTheme);
+                    applyTheme(currentTheme);
+                });
+                colorToggle.addEventListener('keydown', (e) => {
+                    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); colorToggle.click(); }
+                });
+            }
+
+            // Small accessibility: ensure external links open safely
+            document.querySelectorAll('a[target="_blank"]').forEach(a => {
+                if (!a.hasAttribute('rel')) a.setAttribute('rel', 'noopener noreferrer');
+            });
+
+        })();
+    </script>
 </body>
 </html>
