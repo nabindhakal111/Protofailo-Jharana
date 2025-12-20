@@ -1627,10 +1627,9 @@
         .profile-modal-content {
             background: white;
             color: var(--dark);
-            border-radius: 16px;
-            padding: 1rem 1rem 1.25rem;
-            width: min(900px, 95vw);
-            max-height: 90vh;
+            border-radius: 20px;
+            padding: 1rem;
+            width: 320px;
             box-shadow: 0 24px 70px rgba(0,0,0,0.35);
             position: relative;
             transform: translateY(20px);
@@ -1646,22 +1645,28 @@
 
         .profile-modal-close {
             position: absolute;
-            top: 10px;
-            right: 14px;
+            top: 8px;
+            right: 8px;
             border: 0;
             background: transparent;
             color: var(--dark);
             font-size: 1.6rem;
             line-height: 1;
             cursor: pointer;
+            width: 32px;
+            height: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
         }
 
         .profile-modal-img {
             display: block;
             width: 100%;
             height: auto;
-            border-radius: 12px;
+            border-radius: 50%;
             box-shadow: 0 10px 40px rgba(0,0,0,0.25);
+            border: 5px solid white;
         }
 
         /* Reduced Motion Support */
@@ -1837,7 +1842,11 @@
         .stagger-text span {
             display: inline-block;
             opacity: 0;
-            animation: letterReveal 0.6s forwards;
+            animation: letterReveal 0.6s ease-out forwards;
+            background: linear-gradient(135deg, #7466aa 0%, #9b8fd4 50%, #7466aa 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
         }
 
         @keyframes letterReveal {
@@ -1992,7 +2001,7 @@
                     <div class="profile-image-container">
                         <div class="profile-image-bg"></div>
                         <img
-                            src="7466AA.jpg"
+                            src="7466AA.png"
                             alt="Jharana Basnet - Content Creator from Salyan, Nepal"
                             class="profile-img image-reveal"
                             loading="eager"
@@ -2301,7 +2310,7 @@
     <div class="profile-modal" id="profileModal" aria-hidden="true">
         <div class="profile-modal-content" role="dialog" aria-modal="true" aria-labelledby="profileModalTitle">
             <button class="profile-modal-close" aria-label="Close profile photo"><i class="fas fa-times"></i></button>
-            <img src="7466AA.jpg" alt="Profile photo of Jharana Basnet" class="profile-modal-img" onerror="this.src='https://via.placeholder.com/900x900/7466aa/ffffff?text=JB'">
+            <img src="7466AA.png" alt="Profile photo of Jharana Basnet" class="profile-modal-img" onerror="this.src='https://via.placeholder.com/900x900/7466aa/ffffff?text=JB'">
             <h3 id="profileModalTitle" style="text-align:center; margin-top: 0.75rem;">Profile Photo</h3>
         </div>
     </div>
@@ -2864,7 +2873,8 @@
             text.split('').forEach((char, index) => {
                 const span = document.createElement('span');
                 span.textContent = char === ' ' ? '\u00A0' : char;
-                span.style.animationDelay = (index * 0.08) + 's';
+                const delayMs = index * 80;
+                span.style.animationDelay = delayMs + 'ms';
                 element.appendChild(span);
             });
         });
