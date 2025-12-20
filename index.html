@@ -3,7 +3,26 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Jharana Basnet - Creative content creator and passionate learner from Salyan, Nepal.  Sharing stories, experiences, and inspiration. ">
+    <meta name="keywords" content="Jharana Basnet, Salyan, Nepal, Content Creator, TikTok, Social Media">
+    <meta name="author" content="Jharana Basnet">
+    
+    <!-- Open Graph Meta Tags -->
+    <meta property="og:title" content="Jharana Basnet - Portfolio">
+    <meta property="og:description" content="Creative content creator from Salyan, Nepal">
+    <meta property="og: type" content="website">
+    <meta property="og:image" content="profile.jpg">
+    
+    <!-- Twitter Card Meta Tags -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Jharana Basnet - Portfolio">
+    <meta name="twitter:description" content="Creative content creator from Salyan, Nepal">
+    
     <title>Jharana Basnet - Portfolio</title>
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="profile.jpg">
+    
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -12,7 +31,7 @@
     <style>
         :root {
             --primary: #e91e63;
-            --secondary: #ff4081;
+            --secondary:  #ff4081;
             --accent: #f06292;
             --dark: #1a1a2e;
             --light: #f8f9fa;
@@ -26,14 +45,53 @@
         }
 
         body {
-            font-family: 'Inter', sans-serif;
+            font-family:  'Inter', sans-serif;
             color: var(--dark);
             overflow-x: hidden;
             background-color: #fafafa;
         }
 
         h1, h2, h3, h4, h5, h6 {
-            font-family: 'Playfair Display', serif;
+            font-family:  'Playfair Display', serif;
+        }
+
+        /* Preloader */
+        .preloader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width:  100%;
+            height: 100%;
+            background: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            transition: opacity 0.5s ease;
+        }
+
+        .preloader.hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .preloader-content {
+            text-align: center;
+        }
+
+        .spinner {
+            width: 50px;
+            height: 50px;
+            border: 4px solid #f3f3f3;
+            border-top:  4px solid var(--primary);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 1rem;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform:  rotate(360deg); }
         }
 
         /* Navbar */
@@ -45,7 +103,7 @@
             transition: all 0.3s ease;
         }
 
-        .navbar.scrolled {
+        .navbar. scrolled {
             padding: 0.5rem 0;
             box-shadow: 0 2px 25px rgba(0, 0, 0, 0.1);
         }
@@ -53,14 +111,14 @@
         .navbar-brand {
             font-family: 'Playfair Display', serif;
             font-size: 1.5rem;
-            font-weight: 700;
+            font-weight:  700;
             color: var(--primary);
         }
 
         .nav-link {
             color: var(--dark);
-            font-weight: 500;
-            margin: 0 1rem;
+            font-weight:  500;
+            margin:  0 1rem;
             position: relative;
             transition: color 0.3s;
         }
@@ -68,7 +126,7 @@
         .nav-link::before {
             content: '';
             position: absolute;
-            bottom: -5px;
+            bottom:  -5px;
             left: 0;
             width: 0;
             height: 2px;
@@ -81,7 +139,7 @@
         }
 
         .nav-link:hover::before {
-            width: 100%;
+            width:  100%;
         }
 
         /* Hero Section */
@@ -99,7 +157,7 @@
             position: absolute;
             top: 0;
             left: 0;
-            right: 0;
+            right:  0;
             bottom: 0;
             background-image: 
                 radial-gradient(circle at 20% 50%, rgba(240, 147, 251, 0.08) 0%, transparent 50%),
@@ -134,21 +192,27 @@
             50% { transform: scale(1.05); opacity: 0.2; }
         }
 
-        .profile-img {
+        . profile-img {
             position: relative;
             width: 100%;
             height: 100%;
             border-radius: 50%;
             object-fit: cover;
+            object-position: center;
             border: 5px solid white;
             box-shadow: 0 20px 50px rgba(0, 0, 0, 0.15);
+            transition: transform 0.3s ease;
         }
 
-        .hero-title {
+        .profile-img:hover {
+            transform: scale(1.05) rotate(2deg);
+        }
+
+        . hero-title {
             font-size: 3.5rem;
             font-weight: 700;
             color: var(--dark);
-            margin-bottom: 1rem;
+            margin-bottom:  1rem;
             line-height: 1.2;
             transition: all 0.3s ease;
             cursor: default;
@@ -161,7 +225,7 @@
         }
 
         .hero-subtitle {
-            font-size: 1.3rem;
+            font-size:  1.3rem;
             color: #6b7280;
             font-weight: 400;
             margin-bottom: 0.5rem;
@@ -199,10 +263,10 @@
             margin-top: 2rem;
         }
 
-        .social-link {
+        . social-link {
             width: 50px;
             height: 50px;
-            border-radius: 12px;
+            border-radius:  12px;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -216,21 +280,21 @@
 
         .social-link:hover {
             transform: translateY(-5px);
-            box-shadow: 0 8px 25px rgba(240, 147, 251, 0.4);
+            box-shadow:  0 8px 25px rgba(240, 147, 251, 0.4);
             color: #f093fb;
         }
 
         /* About Section */
         .about-section {
             padding: 100px 0;
-            background: white;
+            background:  white;
             position: relative;
-            overflow: hidden;
+            overflow:  hidden;
         }
 
-        .section-title {
+        . section-title {
             font-size: 2.8rem;
-            font-weight: 700;
+            font-weight:  700;
             color: var(--dark);
             margin-bottom: 1rem;
             text-align: center;
@@ -259,7 +323,7 @@
 
         .info-card:hover {
             transform: translateY(-8px);
-            box-shadow: 0 12px 35px rgba(240, 147, 251, 0.3),
+            box-shadow:  0 12px 35px rgba(240, 147, 251, 0.3),
                         0 0 30px rgba(245, 87, 108, 0.2);
             border-color: rgba(240, 147, 251, 0.4);
         }
@@ -267,7 +331,7 @@
         .info-card-icon {
             width: 70px;
             height: 70px;
-            border-radius: 16px;
+            border-radius:  16px;
             background: var(--gradient);
             display: flex;
             align-items: center;
@@ -278,20 +342,20 @@
             transition: all 0.3s ease;
         }
 
-        .info-card:hover .info-card-icon {
+        .info-card: hover .info-card-icon {
             transform: scale(1.1) rotate(5deg);
             box-shadow: 0 10px 30px rgba(240, 147, 251, 0.5);
         }
 
         .info-card h4 {
-            font-size: 1.4rem;
+            font-size:  1.4rem;
             margin-bottom: 1rem;
             color: var(--dark);
             font-weight: 600;
             transition: all 0.3s ease;
         }
 
-        .info-card:hover h4 {
+        .info-card: hover h4 {
             color: var(--primary);
             text-shadow: 0 0 15px rgba(240, 147, 251, 0.4);
         }
@@ -299,7 +363,7 @@
         .info-card p {
             color: #6b7280;
             line-height: 1.7;
-            margin: 0;
+            margin:  0;
             transition: all 0.3s ease;
         }
 
@@ -311,7 +375,7 @@
         /* Interests Section */
         .interests-section {
             padding: 100px 0;
-            background: linear-gradient(135deg, #f093fb08 0%, #f5576c08 100%);
+            background:  linear-gradient(135deg, #f093fb08 0%, #f5576c08 100%);
             position: relative;
             overflow: hidden;
         }
@@ -325,13 +389,13 @@
             transition: all 0.3s ease;
             text-align: center;
             height: 100%;
-            border: 1px solid #f0f0f0;
+            border:  1px solid #f0f0f0;
             cursor: default;
         }
 
         .interest-card:hover {
             transform: translateY(-8px);
-            box-shadow: 0 8px 25px rgba(240, 147, 251, 0.3),
+            box-shadow:  0 8px 25px rgba(240, 147, 251, 0.3),
                         0 0 25px rgba(245, 87, 108, 0.2);
             border-color: rgba(240, 147, 251, 0.4);
         }
@@ -349,10 +413,10 @@
         }
 
         .interest-card h5 {
-            font-size: 1.3rem;
+            font-size:  1.3rem;
             color: var(--dark);
             margin-bottom: 0.8rem;
-            font-weight: 600;
+            font-weight:  600;
             transition: all 0.3s ease;
         }
 
@@ -375,7 +439,7 @@
 
         @keyframes float {
             0%, 100% { transform: translateY(0); }
-            50% { transform: translateY(-10px); }
+            50% { transform:  translateY(-10px); }
         }
 
         /* Gallery Section */
@@ -393,7 +457,7 @@
             margin-top: 3rem;
         }
 
-        .gallery-item {
+        . gallery-item {
             position: relative;
             overflow: hidden;
             border-radius: 15px;
@@ -432,7 +496,7 @@
             bottom: 0;
             left: 0;
             right: 0;
-            background: linear-gradient(to top, rgba(240, 147, 251, 0.95), transparent);
+            background:  linear-gradient(to top, rgba(240, 147, 251, 0.95), transparent);
             color: white;
             padding: 2rem 1.5rem 1.5rem;
             transform: translateY(100%);
@@ -444,23 +508,23 @@
         }
 
         .gallery-caption h5 {
-            font-size: 1.1rem;
-            margin-bottom: 0.3rem;
-            font-weight: 600;
+            font-size:  1.1rem;
+            margin-bottom:  0.3rem;
+            font-weight:  600;
             text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
         }
 
         .gallery-caption p {
             font-size: 0.9rem;
             margin: 0;
-            opacity: 0.95;
+            opacity:  0.95;
             text-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
         }
 
         /* Timeline Section */
         .timeline-section {
             padding: 100px 0;
-            background: white;
+            background: linear-gradient(135deg, #f093fb08 0%, #f5576c08 100%);
             position: relative;
             overflow: hidden;
         }
@@ -478,10 +542,10 @@
             transform: translateX(-50%);
             width: 2px;
             height: 100%;
-            background: linear-gradient(to bottom, #f093fb, #f5576c);
+            background:  linear-gradient(to bottom, #f093fb, #f5576c);
         }
 
-        .timeline-item {
+        . timeline-item {
             margin-bottom: 3rem;
             position: relative;
         }
@@ -510,7 +574,7 @@
         .timeline-dot {
             position: absolute;
             left: 50%;
-            transform: translateX(-50%);
+            transform:  translateX(-50%);
             width: 20px;
             height: 20px;
             background: var(--gradient);
@@ -539,7 +603,7 @@
             transform: translateX(5px);
         }
 
-        .timeline-title {
+        . timeline-title {
             font-size: 1.3rem;
             color: var(--dark);
             margin-bottom: 0.5rem;
@@ -547,7 +611,7 @@
             transition: all 0.3s ease;
         }
 
-        .timeline-content:hover .timeline-title {
+        . timeline-content:hover .timeline-title {
             color: var(--primary);
             text-shadow: 0 0 15px rgba(240, 147, 251, 0.4);
         }
@@ -566,13 +630,13 @@
         /* Contact Section */
         .contact-section {
             padding: 100px 0;
-            background: linear-gradient(135deg, #f093fb15 0%, #f5576c15 100%);
+            background: white;
         }
 
         .contact-card {
             background: white;
             padding: 3rem;
-            border-radius: 20px;
+            border-radius:  20px;
             box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
             max-width: 700px;
             margin: 0 auto;
@@ -597,21 +661,21 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            margin: 0 auto 2rem;
+            margin:  0 auto 2rem;
             font-size: 2rem;
             color: white;
             transition: all 0.3s ease;
         }
 
-        .contact-card:hover .contact-icon {
-            transform: scale(1.1) rotate(10deg);
-            box-shadow: 0 10px 30px rgba(240, 147, 251, 0.5);
+        .contact-card:hover . contact-icon {
+            transform:  scale(1.1) rotate(10deg);
+            box-shadow:  0 10px 30px rgba(240, 147, 251, 0.5);
         }
 
         /* Footer */
         footer {
             background: var(--dark);
-            color: white;
+            color:  white;
             padding: 3rem 0 1.5rem;
             text-align: center;
         }
@@ -627,12 +691,13 @@
         .footer-social a {
             color: white;
             margin: 0 1rem;
-            font-size: 1.3rem;
-            transition: color 0.3s;
+            font-size:  1.3rem;
+            transition: all 0.3s;
         }
 
         .footer-social a:hover {
             color: #f093fb;
+            transform: translateY(-3px);
         }
 
         /* Scroll to Top */
@@ -650,13 +715,13 @@
             color: white;
             cursor: pointer;
             opacity: 0;
-            visibility: hidden;
+            visibility:  hidden;
             transition: all 0.3s ease;
             box-shadow: 0 4px 20px rgba(240, 147, 251, 0.4);
             z-index: 1000;
         }
 
-        .scroll-top.visible {
+        .scroll-top. visible {
             opacity: 1;
             visibility: visible;
         }
@@ -684,7 +749,7 @@
             animation: twinkle 3s ease-in-out infinite;
         }
 
-        .decoration-flower {
+        . decoration-flower {
             font-size: 2.8rem;
             animation: rotate360 15s linear infinite;
         }
@@ -709,10 +774,6 @@
             to { transform: rotate(360deg); }
         }
 
-        @keyframes pulse {
-            0%, 100% { transform: scale(1); opacity: 0.1; }
-            50% { transform: scale(1.3); opacity: 0.3; }
-        }
         @keyframes fadeInUp {
             from {
                 opacity: 0;
@@ -724,7 +785,7 @@
             }
         }
 
-        .fade-in-up {
+        . fade-in-up {
             animation: fadeInUp 0.6s ease-out;
         }
 
@@ -739,35 +800,80 @@
                 height: 220px;
             }
 
-            .section-title {
+            . section-title {
                 font-size: 2rem;
             }
 
-            .timeline::before {
+            .timeline:: before {
                 left: 30px;
             }
 
             .timeline-content {
                 width: calc(100% - 80px);
-                margin-left: 60px !important;
+                margin-left: 60px ! important;
             }
 
-            .timeline-dot {
+            . timeline-dot {
                 left: 30px;
             }
 
-            .nav-link {
-                margin: 0.5rem 0;
+            . nav-link {
+                margin:  0.5rem 0;
+            }
+
+            .social-links {
+                gap: 0.8rem;
+            }
+
+            .social-link {
+                width: 45px;
+                height: 45px;
+                font-size: 1.1rem;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .hero-title {
+                font-size:  2rem;
+            }
+
+            .hero-subtitle {
+                font-size: 1.1rem;
+            }
+
+            . hero-description {
+                font-size: 1rem;
+            }
+
+            .profile-image-container {
+                width: 180px;
+                height: 180px;
+            }
+
+            .section-title {
+                font-size: 1.8rem;
+            }
+
+            . gallery-grid {
+                grid-template-columns: 1fr;
             }
         }
     </style>
 </head>
 <body>
+    <!-- Preloader -->
+    <div class="preloader" id="preloader">
+        <div class="preloader-content">
+            <div class="spinner"></div>
+            <p style="color: var(--primary); font-weight: 600;">Loading...</p>
+        </div>
+    </div>
+
     <!-- Navbar -->
     <nav class="navbar navbar-expand-lg fixed-top">
         <div class="container">
             <a class="navbar-brand" href="#home">Jharana Basnet</a>
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
                 <span class="navbar-toggler-icon"></span>
             </button>
             <div class="collapse navbar-collapse" id="navbarNav">
@@ -784,73 +890,92 @@
     </nav>
 
     <!-- Hero Section -->
-<section id="home" class="hero-section">
-  <div class="container">
-    <div class="row align-items-center">
-      <div class="col-lg-12 text-center hero-content">
-        <div class="profile-image-container">
-          <div class="profile-image-bg"></div>
-          <img
-            src="https://p16-sign-sg.tiktokcdn.com/tos-alisg-avt-0068/a3b152e05a1a2f16b12bb29441174fcf~tplv-tiktokx-cropcenter:1080:1080.jpeg?dr=14579&refresh_token=a104347c&x-expires=1761613200&x-signature=e3kJsJFniuVR1gRtUApMKthpqGk%3D&t=4d5b0474&ps=13740610&shp=a5d48078&shcp=81f88b70&idc=my2"
-            alt="Jharana Basnet"
-            class="profile-img"
-          />
+    <section id="home" class="hero-section">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-12 text-center hero-content">
+                    <div class="profile-image-container">
+                        <div class="profile-image-bg"></div>
+                        <img
+                            src="profile. jpg"
+                            alt="Jharana Basnet - Content Creator from Salyan, Nepal"
+                            class="profile-img"
+                            loading="eager"
+                            width="280"
+                            height="280"
+                        />
+                    </div>
+
+                    <h1 class="hero-title fade-in-up">Jharana Basnet</h1>
+                    <p class="hero-subtitle">📍 Salyan-2, Tharmare, Karnali Pradesh</p>
+                    <p class="hero-subtitle">🎓 Graduate from Janakalyan Ma.  Vi Tharmare</p>
+
+                    <p class="hero-description">
+                        Hello! I'm <strong>Jharana Basnet</strong>, a passionate learner and creative soul who loves expressing ideas
+                        through storytelling, design, and digital creation. I believe in finding beauty in simplicity and purpose in
+                        everything I do.  Born and raised in the scenic hills of Salyan, Nepal, I embrace life's journey with curiosity,
+                        determination, and a love for growth.
+                    </p>
+
+                    <p class="hero-description">
+                        My goal is to inspire others through meaningful creativity — whether it's through words, visuals, or ideas that
+                        connect people. I believe that every small step toward learning brings us closer to understanding ourselves and
+                        the world around us.
+                    </p>
+
+                    <div class="social-links">
+                        <a
+                            href="https://www.tiktok.com/@jharana.basnet1"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="social-link"
+                            title="TikTok"
+                            aria-label="Visit my TikTok profile"
+                        >
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                                <path
+                                    d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3. 45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88. 13V9.4a6.84 6.84 0 0 0-1-. 05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-. 1z"
+                                />
+                            </svg>
+                        </a>
+
+                        <a
+                            href="https://www.facebook.com/share/1BTcmFs22y/"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="social-link"
+                            title="Facebook"
+                            aria-label="Visit my Facebook profile"
+                        >
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+
+                        <a
+                            href="https://www.facebook.com/share/19vMJ3jgSG/"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="social-link"
+                            title="Facebook Page"
+                            aria-label="Visit my Facebook page"
+                        >
+                            <i class="fas fa-users"></i>
+                        </a>
+
+                        <a
+                            href="https://www.instagram.com/jharana. basnet1"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="social-link"
+                            title="Instagram"
+                            aria-label="Visit my Instagram profile"
+                        >
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
         </div>
-
-        <h1 class="hero-title fade-in-up">Jharana Basnet</h1>
-        <p class="hero-subtitle">📍 Salyan-2, Tharmare, Karnali Pradesh</p>
-        <p class="hero-subtitle">🎓 Graduate from Janakalyan Ma. Vi Tharmare</p>
-
-        <p class="hero-description">
-          Hello! I’m <strong>Jharana Basnet</strong>, a passionate learner and creative soul who loves expressing ideas
-          through storytelling, design, and digital creation. I believe in finding beauty in simplicity and purpose in
-          everything I do. Born and raised in the scenic hills of Salyan, Nepal, I embrace life’s journey with curiosity,
-          determination, and a love for growth.
-        </p>
-
-        <p class="hero-description">
-          My goal is to inspire others through meaningful creativity — whether it’s through words, visuals, or ideas that
-          connect people. I believe that every small step toward learning brings us closer to understanding ourselves and
-          the world around us.
-        </p>
-
-        <div class="social-links">
-          <a
-            href="https://www.tiktok.com/@jharana.basnet1"
-            target="_blank"
-            class="social-link"
-            title="TikTok"
-          >
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
-              <path
-                d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"
-              />
-            </svg>
-          </a>
-
-          <a
-            href="https://www.facebook.com/share/1BTcmFs22y/"
-            target="_blank"
-            class="social-link"
-            title="Facebook"
-          >
-            <i class="fab fa-facebook-f"></i>
-          </a>
-
-          <a
-            href="https://www.facebook.com/share/19vMJ3jgSG/"
-            target="_blank"
-            class="social-link"
-            title="Facebook Page"
-          >
-            <i class="fas fa-users"></i>
-          </a>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
+    </section>
 
     <!-- About Section -->
     <section id="about" class="about-section">
@@ -869,7 +994,7 @@
                             <i class="fas fa-graduation-cap"></i>
                         </div>
                         <h4>Education</h4>
-                        <p>Completed +2 from Janakalyan Ma. Vi Tharmare, Salyan. A foundation built on dedication and hard work, preparing me for future endeavors.</p>
+                        <p>Completed +2 from Janakalyan Ma. Vi Tharmare, Salyan.  A foundation built on dedication and hard work, preparing me for future endeavors.</p>
                     </div>
                 </div>
                 <div class="col-md-4">
@@ -878,7 +1003,7 @@
                             <i class="fas fa-map-marked-alt"></i>
                         </div>
                         <h4>Location</h4>
-                        <p>From the beautiful hills of Salyan-2, Tharmare, in Karnali Pradesh, Nepal. A place rich in culture, nature, and community.</p>
+                        <p>From the beautiful hills of Salyan-2, Tharmare, in Karnali Pradesh, Nepal.  A place rich in culture, nature, and community.</p>
                     </div>
                 </div>
                 <div class="col-md-4">
@@ -887,7 +1012,7 @@
                             <i class="fas fa-calendar-alt"></i>
                         </div>
                         <h4>Born</h4>
-                        <p>April 19, 2007. Growing up in Nepal has shaped my values, dreams, and perspective on life and community.</p>
+                        <p>April 19, 2007.  Growing up in Nepal has shaped my values, dreams, and perspective on life and community.</p>
                     </div>
                 </div>
             </div>
@@ -899,7 +1024,7 @@
                         </div>
                         <h4 class="text-center">My Story</h4>
                         <p class="text-center" style="max-width: 800px; margin: 0 auto;">
-                            Growing up in Salyan has taught me the value of community, perseverance, and staying connected to my roots. I believe in continuous learning and personal development, while staying true to the values instilled in me by my family and community. Through social media and personal connections, I aim to share experiences, inspire others, and build meaningful relationships.
+                            Growing up in Salyan has taught me the value of community, perseverance, and staying connected to my roots. I believe in continuous learning and personal development, while staying true to the values instilled in me by my family and community.  Through social media and personal connections, I aim to share experiences, inspire others, and build meaningful relationships.
                         </p>
                     </div>
                 </div>
@@ -1072,7 +1197,7 @@
     <section id="contact" class="contact-section">
         <div class="container">
             <div class="floating-decoration decoration-heart" style="top: 8%; left: 10%;">💕</div>
-            <div class="floating-decoration decoration-star" style="top: 12%; right: 12%;">⭐</div>
+            <div class="floating-decoration decoration-star" style="top:  12%; right: 12%;">⭐</div>
             <div class="floating-decoration decoration-flower" style="bottom: 15%; left: 8%;">🌸</div>
             <div class="floating-decoration decoration-sparkle" style="bottom: 10%; right: 10%;">✨</div>
             
@@ -1083,37 +1208,19 @@
                 <h2 class="section-title">Let's Connect</h2>
                 <p class="section-subtitle mb-4">I'd love to hear from you! Follow me on social media to stay connected and share experiences.</p>
                 <div class="social-links">
-                    <a href="https://www.tiktok.com/@jharana.basnet1" target="_blank" class="social-link">
+                    <a href="https://www.tiktok.com/@jharana.basnet1" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="TikTok">
                         <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
-                            <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/>
+                            <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88. 13V9.4a6.84 6.84 0 0 0-1-. 05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8. 16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-. 1z"/>
                         </svg>
                     </a>
-                    <a href="https://www.facebook.com/share/1BTcmFs22y/" target="_blank" class="social-link">
+                    <a href="https://www.facebook.com/share/1BTcmFs22y/" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="Facebook">
                         <i class="fab fa-facebook-f"></i>
                     </a>
-                    <a href="https://www.facebook.com/share/19vMJ3jgSG/" target="_blank" class="social-link">
+                    <a href="https://www.facebook.com/share/19vMJ3jgSG/" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="Facebook Page">
                         <i class="fab fa-facebook"></i>
                     </a>
-                    <a href="https://www.instagram.com/jharana.basnet1" target="_blank" class="social-link">
+                    <a href="https://www.instagram.com/jharana.basnet1" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="Instagram">
                         <i class="fab fa-instagram"></i>
-                    </a>
-                    <a href="https://www.youtube.com/@jharanabasnet" target="_blank" class="social-link">
-                        <i class="fab fa-youtube"></i>
-                    </a>
-                    <a href="https://twitter.com/jharanabasnet" target="_blank" class="social-link">
-                        <i class="fab fa-twitter"></i>
-                    </a>
-                    <a href="https://www.snapchat.com/add/jharanabasnet" target="_blank" class="social-link">
-                        <i class="fab fa-snapchat-ghost"></i>
-                    </a>
-                    <a href="https://www.linkedin.com/in/jharanabasnet" target="_blank" class="social-link">
-                        <i class="fab fa-linkedin-in"></i>
-                    </a>
-                    <a href="mailto:jharana.basnet@email.com" class="social-link">
-                        <i class="fas fa-envelope"></i>
-                    </a>
-                    <a href="https://wa.me/9779800000000" target="_blank" class="social-link">
-                        <i class="fab fa-whatsapp"></i>
                     </a>
                 </div>
             </div>
@@ -1124,16 +1231,18 @@
     <footer>
         <div class="container">
             <div class="footer-social">
-                <a href="https://www.tiktok.com/@jharana.basnet1" target="_blank"><i class="fab fa-tiktok"></i></a>
-                <a href="https://www.facebook.com/share/1BTcmFs22y/" target="_blank"><i class="fab fa-facebook-f"></i></a>
-                <a href="https://www.facebook.com/share/19vMJ3jgSG/" target="_blank"><i class="fab fa-facebook"></i></a>
-                <a href="https://www.instagram.com/jharana.basnet1" target="_blank"><i class="fab fa-instagram"></i></a>
-                <a href="https://www.youtube.com/@jharanabasnet" target="_blank"><i class="fab fa-youtube"></i></a>
-                <a href="https://twitter.com/jharanabasnet" target="_blank"><i class="fab fa-twitter"></i></a>
-                <a href="https://www.snapchat.com/add/jharanabasnet" target="_blank"><i class="fab fa-snapchat-ghost"></i></a>
-                <a href="https://www.linkedin.com/in/jharanabasnet" target="_blank"><i class="fab fa-linkedin-in"></i></a>
-                <a href="mailto:jharana.basnet@email.com"><i class="fas fa-envelope"></i></a>
-                <a href="https://wa.me/9779800000000" target="_blank"><i class="fab fa-whatsapp"></i></a>
+                <a href="https://www.tiktok.com/@jharana.basnet1" target="_blank" rel="noopener noreferrer" aria-label="TikTok">
+                    <i class="fab fa-tiktok"></i>
+                </a>
+                <a href="https://www.facebook.com/share/1BTcmFs22y/" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+                    <i class="fab fa-facebook-f"></i>
+                </a>
+                <a href="https://www.facebook.com/share/19vMJ3jgSG/" target="_blank" rel="noopener noreferrer" aria-label="Facebook Page">
+                    <i class="fab fa-facebook"></i>
+                </a>
+                <a href="https://www.instagram.com/jharana.basnet1" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+                    <i class="fab fa-instagram"></i>
+                </a>
             </div>
             <p>&copy; 2025 Jharana Basnet. All Rights Reserved.</p>
             <p style="font-size: 0.9rem; opacity: 0.8; margin-top: 0.5rem;">Made with ❤️ from Salyan, Nepal</p>
@@ -1141,22 +1250,30 @@
     </footer>
 
     <!-- Scroll to Top -->
-    <div class="scroll-top" id="scrollTop">
+    <div class="scroll-top" id="scrollTop" aria-label="Scroll to top">
         <i class="fas fa-arrow-up"></i>
     </div>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
     <script>
+        // Preloader
+        window.addEventListener('load', function() {
+            const preloader = document. getElementById('preloader');
+            setTimeout(() => {
+                preloader.classList.add('hidden');
+            }, 500);
+        });
+
         // Smooth scrolling
         document.querySelectorAll('a[href^="#"]').forEach(anchor => {
             anchor.addEventListener('click', function (e) {
                 e.preventDefault();
-                const target = document.querySelector(this.getAttribute('href'));
+                const target = document.querySelector(this. getAttribute('href'));
                 if (target) {
                     target.scrollIntoView({ behavior: 'smooth', block: 'start' });
                     // Close mobile menu if open
-                    const navbarCollapse = document.querySelector('.navbar-collapse');
-                    if (navbarCollapse.classList.contains('show')) {
+                    const navbarCollapse = document.querySelector('. navbar-collapse');
+                    if (navbarCollapse. classList.contains('show')) {
                         navbarCollapse.classList.remove('show');
                     }
                 }
@@ -1167,9 +1284,9 @@
         window.addEventListener('scroll', () => {
             const navbar = document.querySelector('.navbar');
             if (window.scrollY > 50) {
-                navbar.classList.add('scrolled');
+                navbar.classList. add('scrolled');
             } else {
-                navbar.classList.remove('scrolled');
+                navbar.classList. remove('scrolled');
             }
         });
 
@@ -1189,7 +1306,7 @@
 
         // Intersection Observer for animations
         const observerOptions = {
-            threshold: 0.1,
+            threshold:  0.1,
             rootMargin: '0px 0px -50px 0px'
         };
 
@@ -1207,6 +1324,28 @@
             el.style.transform = 'translateY(30px)';
             el.style.transition = `all 0.6s ease ${index * 0.1}s`;
             observer.observe(el);
+        });
+
+        // Add active state to nav links
+        const sections = document.querySelectorAll('section[id]');
+        const navLinks = document.querySelectorAll('. nav-link');
+
+        window.addEventListener('scroll', () => {
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (pageYOffset >= sectionTop - 200) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === `#${current}`) {
+                    link.classList.add('active');
+                }
+            });
         });
     </script>
 </body>
