@@ -1,76 +1,87 @@
 // script.js
-// Navbar shrink on scroll, smooth scrolling with offset, scroll-to-top, collapse handling, reveal-on-scroll
-// Improved: account for fixed navbar height when scrolling, lazy-load profile image, keyboard support for scroll-top
+// Handles navbar behavior, smooth scrolling (with offset), reveal animations, theme toggle, lazy-loading, and accessibility helpers
 
-document.addEventListener('DOMContentLoaded', function () {
-    const navbar = document.querySelector('.navbar');
-    const scrollTopBtn = document.getElementById('scrollTop');
-    const navLinks = document.querySelectorAll('.nav-link[href^="#"]');
-    const bsCollapse = document.getElementById('navbarNav');
-    const yearEl = document.getElementById('year');
+document.addEventListener('DOMContentLoaded', () => {
+    const NAVBAR = document.querySelector('.navbar');
+    const SCROLL_TOP_BTN = document.getElementById('scrollTop');
+    const NAV_LINKS = document.querySelectorAll('.nav-link[href^="#"]');
+    const BS_COLLAPSE_EL = document.getElementById('navbarNav');
+    const TOGGLER = document.querySelector('.navbar-toggler');
+    const YEAR_EL = document.getElementById('year');
+    const COLOR_TOGGLE = document.getElementById('colorToggle');
+    const COLOR_TOGGLE_ICON = document.getElementById('colorToggleIcon');
+    const BODY = document.body;
+    const THEME_KEY = 'pf_theme';
 
-    // Set current year in footer
-    if (yearEl) yearEl.textContent = new Date().getFullYear();
+    // Set current year
+    if (YEAR_EL) YEAR_EL.textContent = new Date().getFullYear();
 
-    // Ensure toggler aria state is initialized (for accessibility)
-    const toggler = document.querySelector('.navbar-toggler');
-    if (toggler && !toggler.hasAttribute('aria-expanded')) toggler.setAttribute('aria-expanded', 'false');
+    // Ensure toggler aria state
+    if (TOGGLER && !TOGGLER.hasAttribute('aria-expanded')) TOGGLER.setAttribute('aria-expanded', 'false');
 
-    // Helper: current navbar height to offset scrolling (returns 0 if not visible)
+    // Navbar shrink & scroll-top visibility
+    function handleScroll() {
+        if (window.scrollY > 60) {
+            NAVBAR && NAVBAR.classList.add('scrolled');
+            SCROLL_TOP_BTN && SCROLL_TOP_BTN.classList.add('visible');
+        } else {
+            NAVBAR && NAVBAR.classList.remove('scrolled');
+            SCROLL_TOP_BTN && SCROLL_TOP_BTN.classList.remove('visible');
+        }
+    }
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    handleScroll();
+
+    // Compute navbar offset for smooth scrolling
     function getNavbarOffset() {
-        if (!navbar) return 0;
-        const style = window.getComputedStyle(navbar);
-        // if navbar is fixed at top, use its full height
+        if (!NAVBAR) return 0;
+        const style = getComputedStyle(NAVBAR);
         if (style.position === 'fixed' || style.position === 'sticky') {
-            return Math.ceil(navbar.getBoundingClientRect().height);
+            return Math.ceil(NAVBAR.getBoundingClientRect().height);
         }
         return 0;
     }
 
-    // Toggle navbar scrolled class and scroll-to-top visibility
-    function onScroll() {
-        const offsetThreshold = 60;
-        if (window.scrollY > offsetThreshold) {
-            if (navbar) navbar.classList.add('scrolled');
-            if (scrollTopBtn) scrollTopBtn.classList.add('visible');
-        } else {
-            if (navbar) navbar.classList.remove('scrolled');
-            if (scrollTopBtn) scrollTopBtn.classList.remove('visible');
-        }
-    }
-    window.addEventListener('scroll', onScroll, { passive: true });
-    onScroll();
-
-    // Smooth scrolling for internal links (accounts for fixed navbar)
-    navLinks.forEach(link => {
+    // Smooth scroll anchors with offset and close mobile menu
+    NAV_LINKS.forEach(link => {
         link.addEventListener('click', function (e) {
-            const targetId = this.getAttribute('href');
-            if (targetId && targetId.startsWith('#')) {
-                const target = document.querySelector(targetId);
-                if (target) {
-                    e.preventDefault();
-                    const navbarOffset = getNavbarOffset();
-                    const targetTop = window.scrollY + target.getBoundingClientRect().top - navbarOffset - 12;
-                    window.scrollTo({ top: targetTop, behavior: 'smooth' });
+            const href = this.getAttribute('href');
+            if (!href || !href.startsWith('#')) return;
+            const target = document.querySelector(href);
+            if (!target) return;
+            e.preventDefault();
+            const offset = getNavbarOffset() + 8;
+            const top = window.scrollY + target.getBoundingClientRect().top - offset;
+            window.scrollTo({ top, behavior: 'smooth' });
 
-                    // If the navbar is collapsed (mobile), close it after click
-                    if (bsCollapse && bsCollapse.classList.contains('show')) {
-                        const collapseInstance = bootstrap.Collapse.getInstance(bsCollapse);
-                        if (collapseInstance) collapseInstance.hide();
-                    }
-                }
+            // Close bootstrap collapse if open
+            if (BS_COLLAPSE_EL && BS_COLLAPSE_EL.classList.contains('show')) {
+                const instance = bootstrap.Collapse.getInstance(BS_COLLAPSE_EL) || new bootstrap.Collapse(BS_COLLAPSE_EL);
+                instance.hide();
             }
         });
     });
 
-    // Scroll-to-top button (click and keyboard)
-    if (scrollTopBtn) {
-        scrollTopBtn.addEventListener('click', function () {
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-        });
-        // Make keyboard-friendly (Enter/Space)
-        scrollTopBtn.setAttribute('tabindex', '0');
-        scrollTopBtn.addEventListener('keydown', function (e) {
+    // Keep toggler aria-expanded in sync
+    if (BS_COLLAPSE_EL && TOGGLER) {
+        BS_COLLAPSE_EL.addEventListener('shown.bs.collapse', () => TOGGLER.setAttribute('aria-expanded', 'true'));
+        BS_COLLAPSE_EL.addEventListener('hidden.bs.collapse', () => TOGGLER.setAttribute('aria-expanded', 'false'));
+    }
+
+    // Click outside to close mobile menu
+    document.addEventListener('click', (e) => {
+        if (!BS_COLLAPSE_EL) return;
+        const toggleBtn = TOGGLER;
+        if (!BS_COLLAPSE_EL.contains(e.target) && toggleBtn && !toggleBtn.contains(e.target)) {
+            const bsInstance = bootstrap.Collapse.getInstance(BS_COLLAPSE_EL);
+            if (bsInstance && BS_COLLAPSE_EL.classList.contains('show')) bsInstance.hide();
+        }
+    });
+
+    // Scroll-to-top (click & keyboard)
+    if (SCROLL_TOP_BTN) {
+        SCROLL_TOP_BTN.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+        SCROLL_TOP_BTN.addEventListener('keydown', (e) => {
             if (e.key === 'Enter' || e.key === ' ') {
                 e.preventDefault();
                 window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -78,9 +89,10 @@ document.addEventListener('DOMContentLoaded', function () {
         });
     }
 
-    // Reveal on scroll using IntersectionObserver
-    const revealElements = document.querySelectorAll('.fade-in-up');
-    if ('IntersectionObserver' in window && revealElements.length) {
+    // IntersectionObserver for reveal animations (fade-in-up)
+    const REVEAL_SEL = '.fade-in-up';
+    const revealEls = document.querySelectorAll(REVEAL_SEL);
+    if ('IntersectionObserver' in window && revealEls.length) {
         const observer = new IntersectionObserver((entries, obs) => {
             entries.forEach(entry => {
                 if (entry.isIntersecting) {
@@ -88,40 +100,19 @@ document.addEventListener('DOMContentLoaded', function () {
                     obs.unobserve(entry.target);
                 }
             });
-        }, { threshold: 0.15 });
-
-        revealElements.forEach(el => observer.observe(el));
+        }, { threshold: 0.12 });
+        revealEls.forEach(el => observer.observe(el));
     } else {
-        // Fallback: animate them immediately
-        revealElements.forEach(el => el.classList.add('animated'));
+        // Fallback: show immediately
+        revealEls.forEach(el => el.classList.add('animated'));
     }
 
-    // Close bootstrap collapse when clicking outside (optional friendly UX)
-    document.addEventListener('click', function (e) {
-        if (!bsCollapse) return;
-        const toggleBtn = document.querySelector('.navbar-toggler');
-        // if click is outside the collapse and not on the toggler, hide
-        if (!bsCollapse.contains(e.target) && (!toggleBtn || !toggleBtn.contains(e.target))) {
-            const collapseInstance = bootstrap.Collapse.getInstance(bsCollapse);
-            if (collapseInstance && bsCollapse.classList.contains('show')) {
-                collapseInstance.hide();
-            }
-        }
+    // Lazy-load images where attribute missing
+    document.querySelectorAll('img').forEach(img => {
+        if (!img.hasAttribute('loading')) img.setAttribute('loading', 'lazy');
     });
 
-    // Accessibility: keep toggler aria-expanded in sync with collapse events
-    if (toggler && bsCollapse) {
-        bsCollapse.addEventListener('shown.bs.collapse', () => toggler.setAttribute('aria-expanded', 'true'));
-        bsCollapse.addEventListener('hidden.bs.collapse', () => toggler.setAttribute('aria-expanded', 'false'));
-    }
-
-    // Lazy-load profile image if present (non-blocking enhancement)
-    const profileImg = document.querySelector('.profile-img');
-    if (profileImg && !profileImg.hasAttribute('loading')) {
-        profileImg.setAttribute('loading', 'lazy');
-    }
-
-    // Small enhancement: focus outline for keyboard users (toggle class if using keyboard)
+    // Focus outline for keyboard users (added once when Tab pressed)
     (function manageFocusOutline() {
         function handleFirstTab(e) {
             if (e.key === 'Tab') {
@@ -131,4 +122,39 @@ document.addEventListener('DOMContentLoaded', function () {
         }
         window.addEventListener('keydown', handleFirstTab);
     })();
+
+    // Theme toggle (gradient <-> split) persisted in localStorage
+    function applyTheme(theme) {
+        if (theme === 'split') {
+            BODY.classList.remove('theme-gradient');
+            BODY.classList.add('theme-split');
+            COLOR_TOGGLE && COLOR_TOGGLE.setAttribute('aria-pressed', 'true');
+            if (COLOR_TOGGLE_ICON) COLOR_TOGGLE_ICON.className = 'fas fa-columns';
+        } else {
+            BODY.classList.remove('theme-split');
+            BODY.classList.add('theme-gradient');
+            COLOR_TOGGLE && COLOR_TOGGLE.setAttribute('aria-pressed', 'false');
+            if (COLOR_TOGGLE_ICON) COLOR_TOGGLE_ICON.className = 'fas fa-fill-drip';
+        }
+    }
+
+    let currentTheme = localStorage.getItem(THEME_KEY) || 'gradient';
+    applyTheme(currentTheme);
+
+    if (COLOR_TOGGLE) {
+        COLOR_TOGGLE.addEventListener('click', () => {
+            currentTheme = (currentTheme === 'gradient') ? 'split' : 'gradient';
+            localStorage.setItem(THEME_KEY, currentTheme);
+            applyTheme(currentTheme);
+        });
+        COLOR_TOGGLE.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); COLOR_TOGGLE.click(); }
+        });
+    }
+
+    // Ensure external links have rel for safety
+    document.querySelectorAll('a[target="_blank"]').forEach(a => {
+        if (!a.hasAttribute('rel')) a.setAttribute('rel', 'noopener noreferrer');
+    });
 });
+```
