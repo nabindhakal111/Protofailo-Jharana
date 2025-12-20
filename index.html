@@ -2567,13 +2567,18 @@
             card.classList.add('neon-border');
         });
 
-        // Preloader
-        window.addEventListener('load', function() {
+        // Preloader (robust: hide on load, DOM ready, or fallback)
+        (function() {
             const preloader = document.getElementById('preloader');
-            setTimeout(() => {
-                preloader.classList.add('hidden');
-            }, 500);
-        });
+            if (!preloader) return;
+            const hide = () => preloader.classList.add('hidden');
+            // On full load
+            window.addEventListener('load', () => setTimeout(hide, 400));
+            // Also on DOM ready (in case some assets hang)
+            document.addEventListener('DOMContentLoaded', () => setTimeout(hide, 1200));
+            // Absolute fallback after 5s
+            setTimeout(hide, 5000);
+        })();
 
         // Smooth scrolling
         document.querySelectorAll('a[href^="#"]').forEach(anchor => {
@@ -2716,10 +2721,13 @@
             // Make gallery items keyboard focusable and clickable
             document.querySelectorAll('.gallery-item').forEach(item => {
                 item.setAttribute('tabindex', '0');
-                const emoji = item.querySelector('.gallery-placeholder')?.textContent?.trim() || '🌟';
-                const title = item.querySelector('.gallery-caption h5')?.textContent?.trim() || 'Gallery Item';
-                const text = item.querySelector('.gallery-caption p')?.textContent?.trim() || '';
-                
+                const placeholderEl = item.querySelector('.gallery-placeholder');
+                const titleElInItem = item.querySelector('.gallery-caption h5');
+                const textElInItem = item.querySelector('.gallery-caption p');
+                const emoji = placeholderEl ? (placeholderEl.textContent || '').trim() : '🌟';
+                const title = titleElInItem ? (titleElInItem.textContent || '').trim() : 'Gallery Item';
+                const text = textElInItem ? (textElInItem.textContent || '').trim() : '';
+
                 item.addEventListener('click', () => openModal(emoji, title, text));
                 item.addEventListener('keydown', (e) => {
                     if (e.key === 'Enter' || e.key === ' ') {
