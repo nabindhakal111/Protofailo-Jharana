@@ -157,4 +157,3 @@ document.addEventListener('DOMContentLoaded', () => {
         if (!a.hasAttribute('rel')) a.setAttribute('rel', 'noopener noreferrer');
     });
 });
-```
